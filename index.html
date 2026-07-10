@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCH Applicant Profile — Audience Insight</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --muted:#6b6b80; --line:#e6e6ef;
+    --accent:#5b3fd6; --accent2:#8b6ff0; --soft:#f5f3fc;
+    --gold:#c99a2e; --bg:#faf9fd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:linear-gradient(135deg,#4a2fc0,#7b5cf0);color:#fff;padding:56px 0 48px}
+  header .wrap{max-width:1080px}
+  .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;opacity:.85}
+  h1{font-size:38px;line-height:1.15;margin:10px 0 12px;font-weight:800}
+  .sub{font-size:17px;opacity:.92;max-width:680px}
+  .meta{margin-top:20px;font-size:13px;opacity:.8}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;font-weight:800;margin-bottom:6px}
+  h2 .num{color:var(--accent);font-weight:800;margin-right:10px}
+  .lead{color:var(--muted);font-size:15px;margin-bottom:26px;max-width:760px}
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stat{font-size:34px;font-weight:800;color:var(--accent)}
+  .stat.small{font-size:26px}
+  .label{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+  .bar-row{display:flex;align-items:center;gap:12px;margin:9px 0}
+  .bar-label{width:120px;font-size:13px;font-weight:600;flex-shrink:0}
+  .bar-track{flex:1;background:#eeecf7;border-radius:20px;height:22px;overflow:hidden}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;
+    display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700}
+  .bar-fill.light{background:linear-gradient(90deg,#b9a7f0,#d3c6f7);color:#4a2fc0}
+  .persona{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden}
+  .persona::before{content:"";position:absolute;top:0;left:0;width:6px;height:100%}
+  .persona.p1::before{background:#5b3fd6}
+  .persona.p2::before{background:#2e9e8f}
+  .persona.p3::before{background:#c99a2e}
+  .persona h3{font-size:19px;margin-bottom:2px}
+  .persona .pct{font-size:13px;font-weight:700;color:var(--muted)}
+  .persona .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    padding:4px 10px;border-radius:20px;background:var(--soft);color:var(--accent);margin:10px 0}
+  .persona ul{list-style:none;margin-top:8px}
+  .persona li{font-size:14px;padding:5px 0 5px 20px;position:relative;color:#333}
+  .persona li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .quote{background:var(--soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:16px 18px;font-size:15px;font-style:italic;color:#333;margin:10px 0}
+  .quote span{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+  .takeaway{background:linear-gradient(135deg,#fff9ec,#fdf3d9);border:1px solid #f0dfa8;border-radius:14px;padding:22px}
+  .takeaway h3{color:var(--gold);font-size:16px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.04em}
+  .takeaway ol{margin-left:20px}
+  .takeaway li{font-size:15px;margin:9px 0;padding-left:4px}
+  .takeaway li b{color:var(--ink)}
+  .note{font-size:12px;color:var(--muted);margin-top:10px;font-style:italic}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:820px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Mindvalley Certified Hypnotherapist · Audience Insight</div>
+    <h1>Who We're Talking To</h1>
+    <p class="sub">An applicant profile for the marketing team — built to help us write copy that meets these people where they actually are: their demographics, their motivations, and what genuinely moves them to enroll.</p>
+    <div class="meta">Based on ~4,100 program applications · Median age 51 · English-speaking markets</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">01</span>The Snapshot</h2>
+    <p class="lead">Four numbers that define the room we're writing to.</p>
+    <div class="grid g4">
+      <div class="card"><div class="stat">51</div><div class="label">Median age — this is a mature, life-experienced audience</div></div>
+      <div class="card"><div class="stat">71%</div><div class="label">Are 45 or older</div></div>
+      <div class="card"><div class="stat">57%</div><div class="label">Live in the USA, UK or Canada</div></div>
+      <div class="card"><div class="stat">40%</div><div class="label">Already work as a coach or practitioner</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">02</span>Demographics</h2>
+    <p class="lead">Older, established, and overwhelmingly concentrated in English-speaking Western markets. Copy should feel adult and credible — not youthful hustle-culture.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:14px">Age Distribution</h3>
+        <div class="bar-row"><div class="bar-label">55–64</div><div class="bar-track"><div class="bar-fill" style="width:53%">26%</div></div></div>
+        <div class="bar-row"><div class="bar-label">45–54</div><div class="bar-track"><div class="bar-fill" style="width:66%">33%</div></div></div>
+        <div class="bar-row"><div class="bar-label">35–44</div><div class="bar-track"><div class="bar-fill" style="width:42%">21%</div></div></div>
+        <div class="bar-row"><div class="bar-label">65+</div><div class="bar-track"><div class="bar-fill light" style="width:23%">11%</div></div></div>
+        <div class="bar-row"><div class="bar-label">25–34</div><div class="bar-track"><div class="bar-fill light" style="width:14%">7%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Under 25</div><div class="bar-track"><div class="bar-fill light" style="width:4%">1%</div></div></div>
+        <p class="note">The 45–64 band alone is ~60% of applicants. This is often a "second-act" or "encore career" audience.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:14px">Top Markets</h3>
+        <div class="bar-row"><div class="bar-label">USA</div><div class="bar-track"><div class="bar-fill" style="width:100%">39%</div></div></div>
+        <div class="bar-row"><div class="bar-label">UK</div><div class="bar-track"><div class="bar-fill" style="width:27%">11%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Canada</div><div class="bar-track"><div class="bar-fill" style="width:18%">7%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Australia</div><div class="bar-track"><div class="bar-fill light" style="width:8%">3%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Germany</div><div class="bar-track"><div class="bar-fill light" style="width:6%">2%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Rest of world</div><div class="bar-track"><div class="bar-fill light" style="width:38%">~38%</div></div></div>
+        <p class="note">Write for North American + UK English. Spelling, idioms, currency framing and cultural references should default here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">03</span>What They Do Now</h2>
+    <p class="lead">Roughly 40% are already coaches, therapists, or medical/clinical professionals. The other ~53% are non-practitioners. That split is the single most important thing to hold in mind when writing.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="bar-row"><div class="bar-label">Coaches</div><div class="bar-track"><div class="bar-fill" style="width:88%">22%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Entrepreneur/Biz</div><div class="bar-track"><div class="bar-fill" style="width:44%">11%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Corporate pro</div><div class="bar-track"><div class="bar-fill" style="width:44%">11%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Therapist/MH</div><div class="bar-track"><div class="bar-fill" style="width:38%">9%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Medical/Clinical</div><div class="bar-track"><div class="bar-fill" style="width:25%">6%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Educator</div><div class="bar-track"><div class="bar-fill light" style="width:19%">5%</div></div></div>
+        <div class="bar-row"><div class="bar-label">Retired</div><div class="bar-track"><div class="bar-fill light" style="width:18%">5%</div></div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:10px">Why this matters for copy</h3>
+        <p style="font-size:14px;color:#333">Nearly a third are established professionals (coaches, therapists, nurses, physicians, psychologists) looking to <b>add a credential and a new modality</b> to work they already do. They respond to skill, rigor, and clinical credibility.</p>
+        <p style="font-size:14px;color:#333;margin-top:12px">The majority, though, are <b>not yet practitioners</b> — they're drawn in by personal transformation and the desire to help others. They need permission to believe "someone like me can do this."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">04</span>What Motivates Them</h2>
+    <p class="lead">Coded from thousands of open-text "why are you applying" responses. Motivations overlap — most people carry two or three at once.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="bar-row"><div class="bar-label" style="width:180px">Income / new career</div><div class="bar-track"><div class="bar-fill" style="width:96%">32%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:180px">Add to existing practice</div><div class="bar-track"><div class="bar-fill" style="width:81%">27%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:180px">Personal transformation</div><div class="bar-track"><div class="bar-fill" style="width:70%">23%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:180px">Help others / people</div><div class="bar-track"><div class="bar-fill" style="width:53%">18%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:180px">Purpose / calling</div><div class="bar-track"><div class="bar-fill light" style="width:34%">11%</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:180px">Heal anxiety/trauma</div><div class="bar-track"><div class="bar-fill light" style="width:23%">8%</div></div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:10px">The emotional engine</h3>
+        <p style="font-size:14px;color:#333">On the surface, <b>money and career change lead</b> — about a third mention income, a new career, or building a business. This is why graduate income proof and "make this your work" framing pull hard.</p>
+        <p style="font-size:14px;color:#333;margin-top:12px">Underneath sits a powerful <b>transformation + service</b> motive: many first healed themselves and now want to give that gift to others. Copy that honors both the practical (income) and the meaningful (purpose) wins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">05</span>In Their Own Words</h2>
+    <p class="lead">Real applicant responses — the language patterns to mirror in headlines and body copy.</p>
+    <div class="grid g2">
+      <div>
+        <div class="quote">"To be as powerful and effective as Paul McKenna in hypnosis."<span>— Authority is a direct draw</span></div>
+        <div class="quote">"I love the content Mindvalley delivers, and I've had a strong desire to study hypnotherapy for years."<span>— Warm to the brand, latent intent</span></div>
+        <div class="quote">"I gave up work to raise my children. I'd like to become a coach and run my own business."<span>— Second-act / re-entry motive</span></div>
+      </div>
+      <div>
+        <div class="quote">"I already do healings for my clients. I want more techniques — and more clients."<span>— Practitioner adding tools + income</span></div>
+        <div class="quote">"To help myself with self-hypnosis, and to help others by providing hypnotherapy."<span>— Heal self → serve others arc</span></div>
+        <div class="quote">"I'm a Mindvalley Certified Life Coach; hypnotherapy will be a tremendous help to my clients."<span>— Existing ecosystem member</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">06</span>The Three People We're Writing To</h2>
+    <p class="lead">Three avatars that cover the vast majority of applicants. Most campaigns should speak clearly to at least one.</p>
+    <div class="grid g3">
+      <div class="persona p1">
+        <h3>The Second-Act Reinventor</h3>
+        <div class="pct">~35–40% of applicants</div>
+        <span class="tag">Age 50–65 · Career pivot</span>
+        <ul>
+          <li>Established career winding down, or kids grown</li>
+          <li>Wants meaningful, flexible income for the next chapter</li>
+          <li>Fears it's "too late" to start something new</li>
+          <li><b>Hook:</b> proof that people their age built a practice</li>
+        </ul>
+      </div>
+      <div class="persona p2">
+        <h3>The Practitioner Adding Tools</h3>
+        <div class="pct">~30–40% of applicants</div>
+        <span class="tag">Coach / therapist / clinician</span>
+        <ul>
+          <li>Already sees clients; wants deeper, faster results</li>
+          <li>Motivated by skill, rigor, and more revenue per client</li>
+          <li>Skeptical of fluff — respects clinical credibility</li>
+          <li><b>Hook:</b> "add hypnotherapy to what you already do"</li>
+        </ul>
+      </div>
+      <div class="persona p3">
+        <h3>The Self-Healer Turned Helper</h3>
+        <div class="pct">~25% of applicants</div>
+        <span class="tag">Personal transformation</span>
+        <ul>
+          <li>Overcame something (anxiety, weight, trauma) themselves</li>
+          <li>Feels called to give that transformation to others</li>
+          <li>Needs belief that "someone like me can do this"</li>
+          <li><b>Hook:</b> transformation stories + gentle authority</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">07</span>What This Means for Our Copy</h2>
+    <div class="takeaway">
+      <h3>Marketing Takeaways</h3>
+      <ol>
+        <li><b>Write for a 50-something adult.</b> Credible, warm, respectful tone. No hustle-bro energy, no emoji clutter, no youthful slang.</li>
+        <li><b>Lead Paul McKenna's authority early.</b> Applicants cite him by name and want to be "as effective as" him — his credibility is a conversion driver, not a footnote.</li>
+        <li><b>Serve both wallets and hearts.</b> Pair the practical (new career, income, more clients) with the meaningful (purpose, helping others, personal transformation).</li>
+        <li><b>Dissolve "it's too late for me."</b> The single biggest silent objection for this age group. Show graduates who started later and succeeded.</li>
+        <li><b>Prove the income.</b> A third are motivated by career/income change — graduate outcome and earnings proof is essential, not optional.</li>
+        <li><b>Speak to two front doors.</b> "Add a modality to your practice" for professionals; "start a whole new path" for non-practitioners. One message rarely fits both.</li>
+        <li><b>Default to US/UK English.</b> Spelling, idioms and framing should assume a North American + UK reader.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MCH Applicant Profile · Built for the marketing team from ~4,100 applications · Figures rounded; motivation categories overlap.</div>
+</footer>
+
+</body>
+</html>
