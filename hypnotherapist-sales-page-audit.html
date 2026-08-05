@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Page Audit — Mindvalley Certified Hypnotherapist</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --panel2:#f1f3f7; --line:#e3e7ee;
+    --ink:#1c2430; --mut:#5a6472; --mut2:#8a94a4;
+    --accent:#4f46e5; --accent-soft:#eef0fe;
+    --good:#0f9d76; --good-soft:#e5f5ef;
+    --warn:#c98a12; --warn-soft:#fbf1dd;
+    --bad:#d24b3c; --bad-soft:#fbe9e6;
+    --chip:#eef0f5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{line-height:1.22;letter-spacing:-.01em;color:#141a24}
+  h2{font-size:1.7rem;margin:0 0 6px}
+  h3{font-size:1.18rem;margin:26px 0 8px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .mut{color:var(--mut)}
+  small{color:var(--mut2)}
+
+  /* HERO */
+  header.hero{background:
+     radial-gradient(1100px 380px at 12% -20%,#eef0fe,transparent 60%),
+     linear-gradient(180deg,#ffffff,#f7f8fa);
+     border-bottom:1px solid var(--line);padding:52px 0 40px}
+  .hero h1{font-size:2.4rem;margin:.2em 0 .25em;max-width:20ch}
+  .hero .sub{font-size:1.1rem;color:var(--mut);max-width:62ch}
+  .verdict{display:flex;flex-wrap:wrap;gap:26px;align-items:center;margin-top:30px;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 26px;
+    box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 24px rgba(20,30,50,.05)}
+  .score-ring{--v:52;width:116px;height:116px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--warn) calc(var(--v)*1%),#e7eaf1 0);
+    display:grid;place-items:center;position:relative}
+  .score-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--panel)}
+  .score-ring b{position:relative;font-size:1.9rem;color:#141a24}
+  .score-ring b span{font-size:.9rem;color:var(--mut)}
+  .verdict .vtext{flex:1;min-width:260px}
+  .verdict .vtext b{color:var(--warn)}
+
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  .lead{font-size:1.06rem;color:var(--mut)}
+
+  /* STAT TILES */
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .tile .n{font-size:1.85rem;font-weight:800;letter-spacing:-.02em}
+  .tile .n.accent{color:var(--accent)}
+  .tile .l{color:var(--mut);font-size:.9rem;margin-top:2px}
+
+  .callout{background:var(--accent-soft);
+    border:1px solid #d7dbfb;border-left:4px solid var(--accent);
+    border-radius:12px;padding:20px 22px;margin:20px 0}
+  .callout.fix{background:var(--warn-soft);border-color:#f0dcae;border-left-color:var(--warn)}
+
+  /* SCORECARD */
+  .score-row{display:grid;grid-template-columns:210px 1fr 52px;gap:16px;align-items:center;
+    padding:15px 0;border-top:1px solid var(--line)}
+  .score-row:first-of-type{border-top:none}
+  .score-row .name{font-weight:600}
+  .score-row .name small{display:block;font-weight:400}
+  .bar{height:9px;border-radius:6px;background:#e7eaf1;overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:6px}
+  .score-row .num{text-align:right;font-weight:800;font-size:1.15rem}
+  .s-good span{background:var(--good)} .s-good .num{color:var(--good)}
+  .s-warn span{background:var(--warn)} .s-warn .num{color:var(--warn)}
+  .s-bad span{background:var(--bad)}  .s-bad .num{color:var(--bad)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  th{color:var(--mut2);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:var(--panel2)}
+  tr td:first-child{font-weight:600}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px}
+  .pill.us{background:var(--accent-soft);color:var(--accent)}
+
+  /* AUDIT CARDS */
+  .audit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:14px 0;
+    box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .audit h3{margin-top:0;display:flex;align-items:center;gap:10px}
+  .tag{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.04em}
+  .tag.keep{background:var(--good-soft);color:var(--good)}
+  .tag.fix{background:var(--warn-soft);color:var(--warn)}
+  .tag.kill{background:var(--bad-soft);color:var(--bad)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
+  .two>div{padding:16px 18px}
+  .two .before{background:#fdf3f1;border-right:1px solid var(--line)}
+  .two .after{background:#eef7f3}
+  .two h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  .before h4{color:var(--bad)} .after h4{color:var(--good)}
+  .two p{font-size:.95rem;margin:.4em 0}
+  .rw{font-size:1.02rem;line-height:1.5}
+  .rw .h{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;display:block;margin-bottom:6px;color:#141a24}
+  .rw .sh{color:var(--mut);display:block;margin-bottom:10px}
+  .btnrw{display:inline-block;background:var(--accent);color:#fff;font-weight:800;
+    padding:9px 18px;border-radius:9px;font-size:.9rem;margin-top:6px}
+  ul.clean{list-style:none;padding:0;margin:10px 0}
+  ul.clean li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+  ul.clean li:first-child{border-top:none}
+  ul.clean li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .blueprint li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+  .blueprint li:first-child{border-top:none}
+  .blueprint li b{color:var(--accent);flex:0 0 auto}
+  .prio{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;background:var(--panel)}
+  .prio .h{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;padding:11px 16px;background:var(--panel2);
+    font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);font-weight:700}
+  .prio .r{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center;font-size:.94rem}
+  .dot{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:20px;text-align:center}
+  .hi{background:var(--bad-soft);color:var(--bad)}
+  .me{background:var(--warn-soft);color:var(--warn)}
+  .lo{background:var(--good-soft);color:var(--good)}
+  footer{padding:36px 0 60px;color:var(--mut2);font-size:.85rem}
+  @media(max-width:760px){
+    .g4,.g3{grid-template-columns:repeat(2,1fr)}
+    .g2,.two{grid-template-columns:1fr}
+    .hero h1{font-size:1.85rem}
+    .score-row{grid-template-columns:1fr 44px;grid-template-areas:"name num" "bar bar"}
+    .score-row .name{grid-area:name}.score-row .num{grid-area:num}.score-row .bar{grid-area:bar}
+    .prio .h,.prio .r{grid-template-columns:1fr 64px 64px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Conversion Audit &amp; Redesign Blueprint</div>
+    <h1>Selling the Certified Hypnotherapist Certification, Better</h1>
+    <p class="sub">A data-grounded teardown of the current sales page — scored against elite funnel frameworks (Hormozi, Brunson, Fladlien, Patel, Robbins) and benchmarked against competitors — then rebuilt around who is <em>actually</em> applying.</p>
+
+    <div class="verdict">
+      <div class="score-ring" style="--v:52"><b>52<span>/100</span></b></div>
+      <div class="vtext">
+        <p style="margin:0"><b>Verdict: Competent, but selling to the wrong hero.</b> The page has strong raw assets — Paul McKenna's authority, a real accreditation, a $36,999→$4,499 stack, a money-back guarantee. But it spends its most valuable real estate agitating the pain of the <em>future client</em> instead of the <em>reader who's about to spend $4,499</em>. It also carries conversion-killing friction: an expired/mismatched countdown, duplicate CTAs, and four competing price points.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="who">
+  <div class="wrap">
+    <div class="eyebrow">Start Here</div>
+    <h2>Who is actually applying</h2>
+    <p class="lead">Before touching copy, I profiled all <strong>4,159 hypnotherapist applicants</strong> in your July 29 export. The page should be a mirror of this person — right now it barely is.</p>
+
+    <div class="grid g4" style="margin-top:18px">
+      <div class="tile"><div class="n accent">51</div><div class="l">Median age. 81% are 40+; the single biggest cluster is 50–60.</div></div>
+      <div class="tile"><div class="n accent">~84%</div><div class="l">of applicants who answered had attended a webinar first — this is <strong>warm</strong>, post-webinar traffic.</div></div>
+      <div class="tile"><div class="n accent">41%</div><div class="l">are <strong>already coaches / practitioners</strong> adding a tool, not career-switchers starting from zero.</div></div>
+      <div class="tile"><div class="n accent">57%</div><div class="l">from the US, UK, Canada &amp; Australia — an English-speaking, Western, mid-life audience.</div></div>
+    </div>
+
+    <h3>What they say they want (from 1.8M characters of their own "why" answers)</h3>
+    <div class="grid g3">
+      <div class="tile"><div class="n">41%</div><div class="l">mention <strong>Paul McKenna / Mindvalley / "the best"</strong> — brand &amp; authority pull is the #1 draw.</div></div>
+      <div class="tile"><div class="n">35%</div><div class="l">want to <strong>help &amp; serve others</strong> / make an impact / change lives.</div></div>
+      <div class="tile"><div class="n">23%</div><div class="l">are driven by their <strong>own healing</strong> — anxiety, trauma, addiction they've lived through.</div></div>
+      <div class="tile"><div class="n">23%</div><div class="l">want to <strong>add hypnotherapy to an existing practice</strong> (therapists, nurses, coaches, physicians).</div></div>
+      <div class="tile"><div class="n">18%</div><div class="l">are chasing a <strong>new career / income / second act</strong> — often leaving a 30-year corporate life.</div></div>
+      <div class="tile"><div class="n">14%</div><div class="l">frame it as <strong>purpose / calling / "next chapter"</strong> — meaning over money.</div></div>
+    </div>
+
+    <div class="callout">
+      <strong>The strategic read:</strong> Your buyer is a <em>mid-life reinventor</em> — median age 51, often a nurse, therapist, coach, healthcare professional or recently-retired executive — who already trusts Mindvalley (they came through a webinar) and is drawn by Paul's authority. They are <strong>not</strong> a cold 28-year-old wondering what hypnotherapy is. That changes the job of the page: less "explain the field," more "give me permission to become this, prove it's safe, and make the price a no-brainer." The current page is written for the cold beginner it mostly isn't talking to.
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <div class="wrap">
+    <div class="eyebrow">The Rating</div>
+    <h2>Scorecard: 5 conversion dimensions</h2>
+    <p class="lead">Scored 1–10 against the frameworks in the sales-page playbook. Overall <strong>5.2/10 (52/100)</strong>.</p>
+
+    <div style="margin-top:20px">
+      <div class="score-row s-warn">
+        <div class="name">Hook strength <small class="mut">Stops scroll &amp; speaks to the avatar</small></div>
+        <div class="bar"><span style="width:60%"></span></div><div class="num">6</div>
+      </div>
+      <div class="score-row s-bad">
+        <div class="name">Problem depth <small class="mut">Does the reader feel understood?</small></div>
+        <div class="bar"><span style="width:40%"></span></div><div class="num">4</div>
+      </div>
+      <div class="score-row s-warn">
+        <div class="name">Mechanism clarity <small class="mut">Is the "new opportunity" compelling?</small></div>
+        <div class="bar"><span style="width:50%"></span></div><div class="num">5</div>
+      </div>
+      <div class="score-row s-warn">
+        <div class="name">Offer value perception <small class="mut">Does the stack feel irresistible?</small></div>
+        <div class="bar"><span style="width:60%"></span></div><div class="num">6</div>
+      </div>
+      <div class="score-row s-warn">
+        <div class="name">Proof &amp; trust <small class="mut">Enough social proof, placed well?</small></div>
+        <div class="bar"><span style="width:50%"></span></div><div class="num">5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fix">
+  <div class="wrap">
+    <div class="eyebrow">If You Change One Thing</div>
+    <h2>The single highest-leverage fix</h2>
+    <div class="callout fix">
+      <p style="margin-top:0"><strong>Re-anchor the entire top of the page (hero + first screen) from the client's transformation to the reader's own identity shift.</strong></p>
+      <p>Right now the first thing a 51-year-old nurse reads is <em>"People need help reinventing their lives, yet most solutions disappoint."</em> That's the pain of her <em>future clients</em> — not hers. She feels nothing personal.</p>
+      <p style="margin-bottom:0">Swap it for <em>her</em> story: the pull toward a meaningful second act, the desire to finally do work that matters, the quiet fear of "who am I to do this?" — resolved by the most trusted name in the field. This one move lifts Hook <em>and</em> Problem-depth (the two weakest dimensions) simultaneously, and it's cheap: it's a copy change, not a rebuild.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comp">
+  <div class="wrap">
+    <div class="eyebrow">Competitive Context</div>
+    <h2>How you stack up against the field</h2>
+    <p class="lead">Your $4,499 sits in the <strong>premium tier</strong>. That's defensible — but only if the page earns it. Here's what competitors do that you can borrow.</p>
+
+    <table>
+      <thead><tr><th>Program</th><th>Price</th><th>Length</th><th>What they lean on</th></tr></thead>
+      <tbody>
+        <tr><td>Mindvalley <span class="pill us">You</span></td><td>$4,499<br><small>($3,799 members)</small></td><td>16 weeks</td><td>Paul McKenna celebrity authority, Mindvalley brand + community, business-building bonuses</td></tr>
+        <tr><td>Marisa Peer / RTT®</td><td>Price on request<br><small>(~$5–8k tier)</small></td><td>Self-paced + optional in-person</td><td>Named, trademarked mechanism ("RTT®"), "results in 1–3 sessions," "50% of grads had no experience," 10,000+ therapists, stacked accreditations</td></tr>
+        <tr><td>Phil Parker Dip.</td><td>~£4,770</td><td>19 days</td><td>Clinical diploma weight, master-trainer authority</td></tr>
+        <tr><td>iNLP Center</td><td>$799–$1,529</td><td>Self-paced</td><td>ICF recognition, bundled multi-certifications, live sessions</td></tr>
+        <tr><td>Natural Wellness Academy</td><td>$1,395</td><td>4–6 months</td><td>Beginner-friendly, 1:1 mentoring</td></tr>
+        <tr><td>Transformation Academy</td><td>~$197</td><td>Self-paced</td><td>Price. Pure budget play.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Three tactics your competitors use that you don't</h3>
+    <ul class="clean">
+      <li><strong>A named, trademarked mechanism.</strong> "RTT®" and "results in 1–3 sessions" make the method feel like a proprietary breakthrough. You have Paul's signature system (State-Behavior Model, Anchoring, Havening, his addiction method) but never package it into one ownable name. <em>Name it.</em></li>
+      <li><strong>The "no experience needed" objection, killed up front.</strong> RTT states "50% of our graduates had no prior experience" as a headline reassurance. For your 53% who aren't yet coaches, this is the #1 silent fear — and it's buried in your FAQ.</li>
+      <li><strong>Rapid, believable outcome specificity.</strong> "1–3 sessions," "cure a phobia in 60 minutes." You have these claims (they're in your curriculum!) but they're locked inside collapsed accordions instead of leading the sale.</li>
+    </ul>
+    <p class="mut" style="font-size:.9rem">Note the flip side: RTT hides price and offers <em>no</em> guarantee ("results cannot be guaranteed"). Your refundable deposit + 15-day guarantee is a genuine trust advantage — <strong>make more noise about it.</strong></p>
+  </div>
+</section>
+
+<section id="audit">
+  <div class="wrap">
+    <div class="eyebrow">Section-by-Section Teardown</div>
+    <h2>What's working, what's broken</h2>
+
+    <div class="audit">
+      <h3><span class="tag fix">FIX</span> The Hero / Above the Fold</h3>
+      <p><strong>Working:</strong> Paul McKenna as "World's no.1 hypnotherapist" is your strongest asset and it's front-and-center (matches the 41% brand-pull). "In just 16 weeks" gives a concrete timeframe. IAPCP accreditation signals legitimacy.</p>
+      <p><strong>Broken:</strong> (1) A live <strong>countdown timer to "Thursday, May 7"</strong> while the body copy says the deadline is "10 Aug 2026" — mismatched, and if it's ever shown expired it actively destroys trust. (2) <strong>Two competing CTAs</strong> ("Get Started" and "Apply Now") create decision friction — pick one. (3) The promise is generic ("one of today's most powerful professional skills") — no specific dream outcome, no income signal, no "even if you have no experience."</p>
+    </div>
+
+    <div class="audit">
+      <h3><span class="tag kill">REBUILD</span> The Problem Section</h3>
+      <p><strong>Broken (this is your weakest section, 4/10):</strong> It agitates the <em>end client's</em> pain ("people are flooded with crippling anxiety"). The reader is asked to feel for hypothetical strangers before she's felt understood herself. There's no "twist the knife" on <em>her</em> reality: the unfulfilling career, the craving for purpose in her second act, the impostor fear, the wasted years in a job she's ready to leave. Robbins' human needs (Significance, Growth, Contribution) are exactly what this audience is starving for — name them.</p>
+    </div>
+
+    <div class="audit">
+      <h3><span class="tag fix">FIX</span> The Mechanism / "How It Works"</h3>
+      <p><strong>Working:</strong> The 4-part curriculum is genuinely strong and specific — anchoring, Havening, identity shifts, phobia-in-60-minutes, Paul's addiction method.</p>
+      <p><strong>Broken:</strong> It's framed as a <em>syllabus</em>, not a <em>new opportunity</em>. There's no old-way-vs-new-way contrast (slow talk therapy vs. rapid subconscious change), and the method is never named or trademarked. The best proof points sit inside collapsed "Hide breakdown" accordions where scanners never see them.</p>
+    </div>
+
+    <div class="audit">
+      <h3><span class="tag fix">FIX</span> The Offer Stack &amp; Pricing</h3>
+      <p><strong>Working:</strong> The bones of a Hormozi Grand Slam are here — $36,999 value vs $4,499, a real stack (training, demos, community, 3 business courses, Digital Ajit, membership), a 15-day guarantee, and a 100%-refundable deposit.</p>
+      <p><strong>Broken:</strong> (1) <strong>Stack items have no individual dollar values</strong>, so the $36,999 feels arbitrary — Hormozi's rule is to price every line so the total is <em>earned</em>. (2) <strong>Four price points</strong> ($4,499 / $4,299 / $3,799 / $200 deposit, plus two monthly plans) create cognitive overload at the exact moment of decision. (3) <strong>No "reason why"</strong> for the discount — unexplained discounts read as "the real value is lower."</p>
+    </div>
+
+    <div class="audit">
+      <h3><span class="tag fix">FIX</span> Social Proof</h3>
+      <p><strong>Working:</strong> "4,000+ coaches certified," Paul's celebrity roster (Ellen, Bowie, Corden), 12M books sold, IAPCP seal — strong authority-tier proof.</p>
+      <p><strong>Broken:</strong> Testimonials are <strong>clustered in one block at the very bottom</strong> and render broken/cut-off ("I came to th…"). There are no measurable transformation results (income earned, clients served, phobia cured), no before/after identity testimonials, and none placed to knock down specific objections. Patel's rule: spread proof through the page and put your strongest one <em>above</em> the price.</p>
+    </div>
+
+    <div class="audit">
+      <h3><span class="tag kill">MISSING</span> The Close</h3>
+      <p><strong>Broken:</strong> The page essentially ends on an application-steps list and an FAQ. There's <strong>no emotional close</strong> — no objection pre-frame, no identity close ("the people who did this made a decision…"), no future-pacing ("90 days from now you're running your first paid session"). For a warm, post-webinar audience sitting on the fence about $4,499, the close is where the deposit gets placed. Right now it's absent.</p>
+    </div>
+  </div>
+</section>
+
+<section id="rewrites">
+  <div class="wrap">
+    <div class="eyebrow">Show, Don't Tell</div>
+    <h2>Rewrites of the weakest sections</h2>
+    <p class="lead">Concrete before/after copy you can lift. Written for the mid-life reinventor the data revealed.</p>
+
+    <h3>1. Hero</h3>
+    <div class="two">
+      <div class="before"><h4>Before</h4>
+        <p><strong>Become a Mindvalley Certified Hypnotherapist with Paul McKenna, World's no.1 hypnotherapist.</strong></p>
+        <p>In just 16 weeks, master one of today's most powerful professional skills for creating fast and lifelong behavioral change in yourself and others.</p>
+        <p><small>+ competing "Get Started" / "Apply Now" buttons, + a countdown to a past date.</small></p>
+      </div>
+      <div class="after"><h4>After</h4>
+        <div class="rw">
+          <span class="h">Become the person people come to when they're ready to change their life.</span>
+          <span class="sh">In 16 weeks, Paul McKenna — the world's #1 hypnotherapist — personally trains you to create fast, lasting transformation in others (and yourself), and to build a practice that finally feels like your calling. No prior experience required.</span>
+          <span class="btnrw">Apply Now — Fully Refundable $200 Deposit</span>
+          <p style="margin-top:10px"><small>IAPCP-accredited · 4,000+ certified · 15-day money-back guarantee</small></p>
+        </div>
+      </div>
+    </div>
+    <p class="mut" style="font-size:.9rem">Why it wins: leads with <em>her</em> identity shift, keeps Paul's authority, folds the #1 objection ("no experience") into the promise, single CTA, and surfaces the risk-reversal immediately. Trust badges replace the broken timer.</p>
+
+    <h3>2. Problem — "Twist the Knife" on the reader (not the client)</h3>
+    <div class="two">
+      <div class="before"><h4>Before</h4>
+        <p><strong>People need help reinventing their lives, yet most solutions disappoint.</strong></p>
+        <p>Everywhere, people from every walk of life are re-evaluating their lives… flooding millions with crippling anxiety and uncertainty. Will you be that guide for them?</p>
+      </div>
+      <div class="after"><h4>After</h4>
+        <div class="rw">
+          <span class="h">You've helped people your whole life. Something in you knows you're meant to go deeper.</span>
+          <p>Maybe you're a nurse, a coach, a therapist — or you've just closed a long chapter and you're asking, <em>"what now?"</em> You've read the books. You've done the inner work. You've watched people stay stuck for years in talk therapy that never reaches the root.</p>
+          <p>And a quiet voice keeps asking: <em>What if I could create the kind of breakthrough people wait a lifetime for — in a single session? What if this is the work I was actually meant to do?</em></p>
+          <p>The only thing between you and that life isn't talent, or age, or "experience." It's a proven method — and someone credible enough to teach it to you.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>3. Offer Stack — price every line, add a reason why</h3>
+    <div class="two">
+      <div class="before"><h4>Before</h4>
+        <p>Bulleted list of inclusions with no values. Total Value $36,999. Total Investment $4,499. Four prices shown. No reason for the discount.</p>
+      </div>
+      <div class="after"><h4>After</h4>
+        <div class="rw" style="font-size:.95rem">
+          <p style="margin:.2em 0">✓ 16-Week Certification with Paul McKenna — <em>$18,000</em></p>
+          <p style="margin:.2em 0">✓ Live Q&amp;A + Peer Coaching Labs — <em>$4,000</em></p>
+          <p style="margin:.2em 0">✓ Exclusive Therapy Demonstration Vault — <em>$3,000</em></p>
+          <p style="margin:.2em 0">✓ "Start + Grow Your Coaching Business" (2 courses) — <em>$4,000</em></p>
+          <p style="margin:.2em 0">✓ Digital Ajit AI Business Assistant — <em>$2,000</em></p>
+          <p style="margin:.2em 0">✓ Evercoach Membership + Community — <em>$2,999</em></p>
+          <p style="margin:.2em 0">✓ Business Accelerator Live Event — <em>$2,000</em></p>
+          <p style="margin:.4em 0 0"><strong>Total value: $35,999 · Your investment today: $3,799–$4,499</strong></p>
+          <p style="margin:.4em 0 0"><small><strong>Why so much less?</strong> Paul wants working practitioners in the field, not a shelf full of unused courses — so the certification is priced to get you <em>started</em>, not to maximize margin.</small></p>
+        </div>
+      </div>
+    </div>
+    <p class="mut" style="font-size:.9rem">Also: collapse the price display to <strong>one anchor number + "or 4 payments of $X"</strong>. Move the member/non-member split into a single toggle or a footnote — don't make the buyer do arithmetic at the moment of decision. (Values above are illustrative — set real per-item numbers that sum cleanly to your headline value.)</p>
+
+    <h3>4. The Close — currently missing entirely</h3>
+    <div class="audit" style="margin-top:8px">
+      <div class="rw" style="font-size:1rem">
+        <p style="margin-top:0"><strong>Objection pre-frame:</strong> "You might be thinking, <em>I'm not sure I'm the type who could actually hypnotize someone.</em> Neither were most of our 4,000+ graduates on day one. That's exactly what the 16 weeks are for — Paul takes you from your first induction to your first paid client, step by step."</p>
+        <p><strong>Identity close (Robbins):</strong> "The people who built a practice they love didn't get there by accident. They made a decision — that another year of 'maybe someday' wasn't a story they were willing to keep living. Today, you get to make that decision too."</p>
+        <p><strong>Future-pace (Brunson):</strong> "Picture yourself 90 days from now: you've guided your first client out of a fear they've carried for 20 years, and watched their face change. Twelve months from now, this isn't a course you took. It's who you are."</p>
+        <p style="margin-bottom:0"><span class="btnrw">Apply Now — Refundable $200 Deposit</span> &nbsp;<small>You'll get your application within minutes. If you're not accepted, your deposit is refunded in full.</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blueprint">
+  <div class="wrap">
+    <div class="eyebrow">The Redesign</div>
+    <h2>Recommended page structure</h2>
+    <p class="lead">Reordered so the page mirrors the buyer's decision journey — identity first, proof throughout, price justified, emotional close.</p>
+    <ul class="blueprint" style="list-style:none;padding:0">
+      <li><b>01</b> <div><strong>Hero</strong> — identity-led promise + Paul's authority + "no experience needed" + single CTA + trust badges. Kill the broken timer (or make urgency real: live seats-remaining or a true enrollment-close date).</div></li>
+      <li><b>02</b> <div><strong>Problem</strong> — twist the knife on the <em>reader's</em> second-act pain (Significance / Growth / Contribution). One testimonial: "I was a burned-out nurse…"</div></li>
+      <li><b>03</b> <div><strong>Mechanism</strong> — name Paul's system as a proprietary method; old-way (slow talk therapy) vs new-way (rapid subconscious change). Pull the "phobia in 60 minutes" / "addiction in one session" proof out of the accordions.</div></li>
+      <li><b>04</b> <div><strong>What you'll be able to do</strong> — the 6 outcomes, kept. Add income/practice reality for the 18% career-changers + 41% existing practitioners.</div></li>
+      <li><b>05</b> <div><strong>Curriculum</strong> — expanded by default (or benefit-led summaries), not collapsed.</div></li>
+      <li><b>06</b> <div><strong>Meet Paul</strong> — keep; it's strong. Add one line tying his credibility to <em>your</em> outcome.</div></li>
+      <li><b>07</b> <div><strong>Strongest testimonial</strong> — measurable result, placed right before price.</div></li>
+      <li><b>08</b> <div><strong>Offer stack</strong> — per-item values, one clean price, reason-why for the discount, guarantee loud.</div></li>
+      <li><b>09</b> <div><strong>Risk reversal</strong> — 15-day guarantee + refundable deposit as a confidence section, not fine print.</div></li>
+      <li><b>10</b> <div><strong>The close</strong> — objection pre-frame + identity close + future-pace + final CTA.</div></li>
+      <li><b>11</b> <div><strong>FAQ</strong> — reordered to lead with "What if I have no experience?" and "Is it worth it?" Add objection-busting testimonials beside relevant answers.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="prio">
+  <div class="wrap">
+    <div class="eyebrow">Where to Start</div>
+    <h2>Prioritized action list</h2>
+    <div class="prio">
+      <div class="h"><div>Action</div><div>Impact</div><div>Effort</div></div>
+      <div class="r"><div>Fix / remove the mismatched countdown timer &amp; consolidate to one CTA</div><div class="dot hi">High</div><div class="dot lo">Low</div></div>
+      <div class="r"><div>Rewrite the hero around the reader's identity + "no experience needed"</div><div class="dot hi">High</div><div class="dot lo">Low</div></div>
+      <div class="r"><div>Rebuild the problem section to agitate the reader's own pain</div><div class="dot hi">High</div><div class="dot me">Med</div></div>
+      <div class="r"><div>Add per-item values + one clean price + reason-why to the offer stack</div><div class="dot hi">High</div><div class="dot me">Med</div></div>
+      <div class="r"><div>Add a real emotional close (pre-frame + identity + future-pace)</div><div class="dot hi">High</div><div class="dot me">Med</div></div>
+      <div class="r"><div>Spread testimonials through the page; fix the broken ones; add measurable results</div><div class="dot me">Med</div><div class="dot me">Med</div></div>
+      <div class="r"><div>Name &amp; trademark the mechanism; surface proof out of accordions</div><div class="dot me">Med</div><div class="dot me">Med</div></div>
+      <div class="r"><div>Reorder FAQ to lead with the "no experience" &amp; "worth it" objections</div><div class="dot lo">Low</div><div class="dot lo">Low</div></div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <strong>Net:</strong> The top four rows are almost all copy-level changes you can ship this week, and they hit the two weakest dimensions (Hook, Problem) plus the friction that's silently leaking conversions. Do those first, then rebuild the close and proof architecture.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Prepared for Wendy · Mindvalley · Certified Hypnotherapist campaign. Applicant analysis based on the July 29 export (4,159 hypnotherapist applications). Motivation percentages are keyword-derived from applicants' free-text answers and are directional. Framework scoring per Hormozi, Brunson, Fladlien, Patel &amp; Robbins. Competitor pricing per public listings, Aug 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
