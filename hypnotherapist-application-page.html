@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve Your Seat — Certified Hypnotherapist with Paul McKenna</title>
+<style>
+  :root{
+    --cream:#faf7f1; --paper:#ffffff; --ink:#241f2b; --ink2:#4b4453; --mut:#6f6878;
+    --line:#ece5da; --deep:#221a33; --deep2:#2c2242;
+    --gold:#c39a4d; --gold-d:#a67f34; --gold-soft:#f6edda;
+    --teal:#2f6f68; --teal-soft:#e6f1ef; --teal-d:#245650;
+    --rose:#b8524b; --indigo:#4f46e5; --indigo-soft:#eef0fb;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Georgia","Times New Roman",serif;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  h1,h2,h3,.dh{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:820px;margin:0 auto;padding:0 24px}
+  p{margin:.7em 0}
+  a{color:var(--gold-d)}
+  .eyebrow{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold-d)}
+  .center{text-align:center}
+
+  .btn{display:inline-block;background:linear-gradient(180deg,var(--gold),var(--gold-d));color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-weight:800;
+    padding:16px 34px;border-radius:10px;font-size:1.02rem;text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 6px 18px rgba(166,127,52,.28);transition:transform .12s ease, box-shadow .12s ease;letter-spacing:.01em}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(166,127,52,.35)}
+  .btn.big{padding:18px 42px;font-size:1.12rem}
+  .micro{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:.82rem;color:var(--mut);margin-top:10px}
+  .micro.light{color:#cdc3df}
+
+  .sticky{position:sticky;top:0;z-index:50;background:rgba(34,26,51,.96);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+  .sticky .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 24px;max-width:1180px;margin:0 auto}
+  .sticky .lbl{font-family:-apple-system,Inter,sans-serif;font-size:.9rem;font-weight:600;color:#efe9dc}
+  .sticky .lbl b{color:var(--gold)}
+  .sticky .btn{padding:10px 22px;font-size:.9rem}
+  @media(max-width:640px){.sticky .lbl{display:none}}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  section.tight{padding:42px 0}
+  .deep-sec{background:radial-gradient(1000px 500px at 80% -10%,#3a2c58,transparent 60%),linear-gradient(180deg,var(--deep),var(--deep2));
+    color:#efe9f5;border:none}
+  .deep-sec h2,.deep-sec h3,.deep-sec .dh{color:#fff}
+  .deep-sec .eyebrow{color:var(--gold)}
+  .deep-sec p{color:#d7cfe4}
+  h2{font-size:2rem;margin:.1em 0 .4em}
+  h3{font-size:1.28rem;margin:0 0 .3em}
+  .lead{font-size:1.14rem;color:var(--ink2)}
+  .deep-sec .lead{color:#e7dff2}
+
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+  .split.rev .txt{order:2}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 1px 2px rgba(40,30,20,.04)}
+  .deep-sec .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+  .num-ic{width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--gold);
+    display:grid;place-items:center;font-weight:800;font-family:-apple-system,Inter,sans-serif;font-size:1.15rem;flex:0 0 auto}
+  .deep-sec .num-ic{background:rgba(255,255,255,.08)}
+
+  .ph{border:1.5px dashed #cdb98a;border-radius:14px;background:
+     repeating-linear-gradient(135deg,#f4ecdb,#f4ecdb 12px,#f1e6cf 12px,#f1e6cf 24px);
+     display:flex;align-items:center;justify-content:center;text-align:center;color:#997d45;
+     font-family:-apple-system,Inter,sans-serif;font-size:.82rem;font-weight:600;padding:18px;min-height:210px}
+  .deep-sec .ph{border-color:#5b4a7d;background:repeating-linear-gradient(135deg,#332748,#332748 12px,#2e2340 12px,#2e2340 24px);color:#b9a7dd}
+  .ph.tall{min-height:300px} .ph.small{min-height:150px}
+
+  /* STRATEGY NOTE */
+  .why{display:none;background:var(--indigo-soft);border:1px solid #d6d9f7;border-left:4px solid var(--indigo);
+    border-radius:10px;padding:14px 18px;margin:18px auto 0;max-width:1012px;
+    font-family:-apple-system,Inter,sans-serif;font-size:.86rem;line-height:1.5;color:#2d2b52}
+  body.notes-on .why{display:block}
+  .why .why-lbl{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+    color:var(--indigo);background:#fff;border:1px solid #d6d9f7;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+  .why p{margin:5px 0} .why b{color:#1f1d3d}
+  .why .tags{margin-top:8px}
+  .why .tag{display:inline-block;font-size:.7rem;font-weight:700;background:#fff;border:1px solid #d6d9f7;color:var(--indigo);
+    border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0}
+  .deep-sec .why{max-width:1012px}
+
+  /* notes toggle FAB */
+  .notes-fab{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--indigo);color:#fff;
+    font-family:-apple-system,Inter,sans-serif;font-size:.82rem;font-weight:700;padding:11px 16px;border-radius:30px;
+    box-shadow:0 8px 24px rgba(79,70,229,.4);cursor:pointer;user-select:none;display:flex;align-items:center;gap:9px;border:none}
+  .notes-fab .sw{width:30px;height:17px;border-radius:20px;background:rgba(255,255,255,.35);position:relative;transition:background .15s}
+  .notes-fab .sw::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:transform .15s}
+  body.notes-on .notes-fab .sw{background:#8de0c2}
+  body.notes-on .notes-fab .sw::after{transform:translateX(13px)}
+
+  .hero{background:radial-gradient(900px 500px at 15% -10%,#3a2c58,transparent 60%),linear-gradient(180deg,#241a37,#2c2242);
+    color:#fff;padding:52px 0 56px;text-align:center;border:none}
+  .hero .eyebrow{color:var(--gold)}
+  .hero h1{color:#fff;font-size:2.8rem;max-width:18ch;margin:14px auto 16px}
+  .hero .sub{font-size:1.18rem;color:#e2d9f0;max-width:60ch;margin:0 auto 24px}
+  .video{max-width:720px;margin:0 auto 26px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .video .frame{aspect-ratio:16/9;background:linear-gradient(135deg,#4a3a6e,#2a2140);display:flex;align-items:center;justify-content:center;position:relative}
+  .play{width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .play::after{content:"";border-left:24px solid var(--deep);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+  .video .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:-apple-system,Inter,sans-serif;font-size:.78rem;color:#e6ddf5;letter-spacing:.04em}
+  .trustbar{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;margin-top:22px;font-family:-apple-system,Inter,sans-serif;font-size:.85rem;color:#cfc6e0}
+  .trustbar b{color:#fff}
+  .trustbar span{display:inline-flex;align-items:center;gap:8px}
+  .trustbar span::before{content:"✦";color:var(--gold)}
+
+  .dstrip{background:var(--teal-soft);border-bottom:1px solid #cfe3df}
+  .dstrip .in{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 0}
+  .dstrip .d{display:flex;gap:12px;align-items:flex-start}
+  .dstrip .d .k{width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid #cfe3df;color:var(--teal-d);display:grid;place-items:center;flex:0 0 auto;font-size:1.1rem}
+  .dstrip .d .t b{display:block;color:var(--teal-d);font-size:.98rem;font-family:-apple-system,Inter,sans-serif}
+  .dstrip .d .t span{font-size:.86rem;color:#4d6e69;font-family:-apple-system,Inter,sans-serif}
+  @media(max-width:720px){.dstrip .in{grid-template-columns:1fr;gap:14px}}
+
+  .cta-band{background:var(--deep);color:#fff;text-align:center}
+  .cta-band .in{padding:34px 24px;max-width:820px;margin:0 auto}
+  .cta-band h3{color:#fff;font-size:1.5rem;margin:0 0 6px}
+  .cta-band p{color:#cdc3df;margin:0 0 16px;font-family:-apple-system,Inter,sans-serif;font-size:.95rem}
+  .cta-band .g{color:var(--gold);font-weight:700}
+
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch;margin-top:24px}
+  .vs .col{border-radius:14px;padding:24px}
+  .vs .old{background:rgba(184,82,75,.16);border:1px solid rgba(184,82,75,.4)}
+  .vs .new{background:rgba(78,170,150,.16);border:1px solid rgba(78,170,150,.4)}
+  .vs .mid{display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:1.4rem}
+  .vs h4{margin:0 0 10px;font-family:-apple-system,Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+  .vs .old h4{color:#e79b95} .vs .new h4{color:#8de0c2}
+  .vs ul{margin:0;padding-left:18px} .vs li{margin:7px 0;font-size:.98rem;color:#e7dff2}
+
+  .step{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:none}
+  .deep-sec .step{border-color:rgba(255,255,255,.12)}
+
+  .out{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+  .out .o{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .out .o .t{font-family:-apple-system,Inter,sans-serif;font-weight:800;margin-bottom:4px}
+
+  .mod{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:12px 0}
+  .mod .pt{font-family:-apple-system,Inter,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+  .mod h3{margin:5px 0 6px;font-size:1.12rem}
+  .mod ul{margin:.3em 0 0;padding-left:0;list-style:none}
+  .mod li{position:relative;padding:5px 0 5px 26px;font-size:.96rem}
+  .mod li::before{content:"→";position:absolute;left:0;color:var(--gold-d);font-weight:800}
+
+  .offer{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(40,30,20,.08);max-width:660px;margin:0 auto;text-align:left}
+  .offer .top{background:var(--deep);color:#fff;padding:24px 28px;text-align:center}
+  .offer .top .dh{color:#fff;font-size:1.35rem}
+  .offer .body{padding:10px 28px 6px}
+  .offer .row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .offer .row .v{color:var(--mut);white-space:nowrap;font-family:-apple-system,Inter,sans-serif}
+  .offer .row span:first-child{font-family:-apple-system,Inter,sans-serif}
+  .offer .totals{padding:16px 28px;background:#f4eee3}
+  .offer .totals .tv{display:flex;justify-content:space-between;color:var(--ink2);font-family:-apple-system,Inter,sans-serif;font-size:.96rem;padding:3px 0}
+  .offer .totals .tv b{font-family:-apple-system,Inter,sans-serif}
+  .strike{text-decoration:line-through;color:var(--mut)}
+  .pivot{background:var(--gold-soft);padding:20px 28px;border-top:2px solid var(--gold);text-align:center}
+  .pivot .big-dep{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:2px 0 4px}
+  .pivot .big-dep b{font-family:-apple-system,Inter,sans-serif;font-size:2.4rem;color:var(--ink)}
+  .pivot .big-dep span{font-family:-apple-system,Inter,sans-serif;color:var(--gold-d);font-weight:700}
+  .offer .cta{padding:22px 28px 28px;text-align:center}
+
+  .whylist{list-style:none;padding:0;margin:16px 0 0}
+  .whylist li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-family:-apple-system,Inter,sans-serif}
+  .whylist li:first-child{border-top:none}
+  .whylist .ck{width:26px;height:26px;border-radius:50%;background:var(--teal-soft);color:var(--teal-d);display:grid;place-items:center;flex:0 0 auto;font-weight:800;font-size:.8rem}
+
+  .tcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:24px}
+  .tcard .q{font-size:1.03rem;color:#f2ecfa;font-style:italic}
+  .tcard .who{margin-top:14px;font-family:-apple-system,Inter,sans-serif;font-size:.9rem;color:var(--gold)}
+  .tcard .who b{color:#fff;display:block;font-style:normal}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+
+  .seal{width:116px;height:116px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff,#f3e9d2);
+    border:3px solid var(--gold);display:grid;place-items:center;text-align:center;flex:0 0 auto;
+    font-family:-apple-system,Inter,sans-serif;font-weight:800;color:var(--gold-d);line-height:1.1;font-size:.86rem;box-shadow:0 10px 30px rgba(166,127,52,.25)}
+
+  .urg .chip{display:inline-flex;gap:10px;align-items:center;background:rgba(195,154,77,.16);border:1px solid rgba(195,154,77,.5);
+    color:var(--gold);border-radius:30px;padding:7px 16px;font-family:-apple-system,Inter,sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.04em}
+
+  .formwrap{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 12px 40px rgba(40,30,20,.08);max-width:560px;margin:0 auto}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-family:-apple-system,Inter,sans-serif;font-size:.82rem;font-weight:600;color:var(--ink2);margin-bottom:5px}
+  .field input{width:100%;padding:12px 14px;border:1px solid #ddd4c6;border-radius:9px;font-family:-apple-system,Inter,sans-serif;font-size:.95rem;background:#fdfbf7;color:var(--ink)}
+  .field .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .whatnext{display:grid;gap:12px;margin-top:22px}
+  .whatnext .wn{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-family:-apple-system,Inter,sans-serif;font-size:.92rem;color:var(--ink2)}
+  .whatnext .wn .n{width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold-d);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+
+  details.faq{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin:10px 0}
+  details.faq summary{cursor:pointer;padding:14px 0;font-family:-apple-system,Inter,sans-serif;font-weight:700;color:var(--ink);list-style:none;position:relative;padding-right:30px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";position:absolute;right:2px;top:12px;font-size:1.3rem;color:var(--gold-d)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq .a{padding:0 0 16px;color:var(--ink2);font-size:.98rem}
+
+  .bio-grid{display:grid;grid-template-columns:290px 1fr;gap:34px;align-items:center}
+  @media(max-width:720px){.bio-grid{grid-template-columns:1fr}}
+
+  footer{background:#1c1528;color:#a99bc0;padding:40px 0;border:none;font-family:-apple-system,Inter,sans-serif;font-size:.86rem}
+  .note{font-family:-apple-system,Inter,sans-serif;font-size:.8rem;color:#9a8f6d;background:#fbf4e2;border:1px dashed #e6d5a8;border-radius:8px;padding:8px 12px;margin:14px auto 0;max-width:820px}
+
+  @media(max-width:760px){
+    .split,.g2,.g3,.out,.vs,.bio-grid{grid-template-columns:1fr}
+    .vs .mid{transform:rotate(90deg)}
+    .split.rev .txt{order:0}
+    .hero h1{font-size:2.05rem} h2{font-size:1.6rem} section{padding:46px 0}
+  }
+</style>
+</head>
+<body class="notes-on">
+
+<div class="notes-fab" id="notesFab"><span class="sw"></span> Strategy notes</div>
+
+<div class="sticky">
+  <div class="in">
+    <div class="lbl">Certified Hypnotherapist with Paul McKenna · <b>Seats filling — reserve for $200</b></div>
+    <a href="#apply" class="btn">Reserve My Seat</a>
+  </div>
+</div>
+<div class="wrap"><div class="why" style="margin-top:14px">
+  <span class="why-lbl">Why this element</span>
+  <p><b>Principle — persistent CTA (Hormozi: "make the next step frictionless"):</b> a decision can happen at any scroll depth; the action must always be one tap away.</p>
+  <p><b>Purpose:</b> capture intent the instant desire peaks, without forcing a scroll back up.</p>
+  <p><b>How I got here:</b> standard on high-converting course/offer pages; reinforces the single page goal — the $200 deposit.</p>
+</div></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The Paul McKenna Hypnotherapist Certification</div>
+    <h1>Master the World's Most Powerful Skill for Changing Lives — Starting With Your Own</h1>
+    <p class="sub">In 16 weeks, Paul McKenna — widely regarded as the world's #1 hypnotherapist — trains you to create rapid, lasting transformation in others, and to build a practice that finally feels like your calling. <b>No experience required.</b></p>
+    <div class="video"><div class="frame"><div class="play"></div><div class="cap">▶ WATCH: Is this the right path for you? (2 min from Paul)</div></div></div>
+    <a href="#apply" class="btn big">Reserve My Seat — $200 Fully-Refundable Deposit</a>
+    <div class="micro light">Holds your place in the next cohort · Applies to your tuition · Decide on the full program later</div>
+    <div class="trustbar">
+      <span><b>IAPCP</b>&nbsp;Accredited</span><span><b>4,000+</b>&nbsp;Certified</span><span><b>12M+</b>&nbsp;Books Sold</span><span><b>15-Day</b>&nbsp;Guarantee</span>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="why">
+  <span class="why-lbl">Why this section — Hero</span>
+  <p><b>Principle — Brunson "Dream Outcome" hook + Hormozi Value Equation:</b> headline maximises dream outcome × belief, and minimises time &amp; effort ("16 weeks," "no experience required"). Video hero = VSL best practice for engagement and trust.</p>
+  <p><b>Purpose:</b> stop the scroll, promise a specific transformation, and offer one low-commitment action.</p>
+  <p><b>How I got here:</b> your applicant data — 41% are drawn by Paul/brand, so his authority leads; the audience is warm (post-seminar), so the ask is the small $200 deposit, not the full price. Fixes the original hero, which sold the <em>client's</em> outcome, not the reader's.</p>
+  <div class="tags"><span class="tag">Brunson</span><span class="tag">Hormozi</span><span class="tag">Neil Patel (headline)</span></div>
+</div></div>
+
+<!-- DEPOSIT REASSURANCE STRIP -->
+<div class="dstrip">
+  <div class="wrap"><div class="in">
+    <div class="d"><div class="k">◆</div><div class="t"><b>Reserves your seat</b><span>Cohorts are capped. $200 locks one of the limited places.</span></div></div>
+    <div class="d"><div class="k">↺</div><div class="t"><b>100% refundable</b><span>Change your mind for any reason? Full refund. No approval, no risk.</span></div></div>
+    <div class="d"><div class="k">✓</div><div class="t"><b>Applies to tuition</b><span>It's not an extra fee — every dollar counts toward your certification.</span></div></div>
+  </div></div>
+</div>
+<div class="wrap"><div class="why">
+  <span class="why-lbl">Why this section — Deposit de-risk strip</span>
+  <p><b>Principle — Hormozi risk reversal, applied to the micro-conversion:</b> people don't hesitate over $200; they hesitate over "what am I locking myself into?" Answer that before the doubt forms.</p>
+  <p><b>Purpose:</b> collapse the perceived cost/commitment of clicking to near-zero, immediately after the promise.</p>
+  <p><b>How I got here:</b> the entire page goal is the deposit, so its three biggest objections (is it wasted? am I committed? is it extra?) get neutralised up front, not buried in the FAQ.</p>
+  <div class="tags"><span class="tag">Hormozi</span><span class="tag">Deposit-conversion focus</span></div>
+</div></div>
+
+<!-- MESSAGE FROM PAUL -->
+<section class="tight center">
+  <div class="narrow">
+    <div class="eyebrow">A Personal Message</div>
+    <h2>A word from Paul McKenna</h2>
+    <p class="lead">Hear directly from Paul on who this is for, why he created it, and the kind of transformation you'll be trained to deliver.</p>
+    <div class="video" style="margin-top:20px"><div class="frame"><div class="play"></div><div class="cap">▶ A message from Paul McKenna (3 min)</div></div></div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Personal video</span>
+    <p><b>Principle — Patel authority proof + para-social trust:</b> a face and a voice build rapport far faster than text, especially for the person whose #1 draw is Paul himself.</p>
+    <p><b>Purpose:</b> convert brand pull into personal connection early, before asking anything.</p>
+    <p><b>How I got here:</b> 41% of applicants cite Paul/brand; this is the highest-trust asset you have. (Also the single strongest device on the Marisa page — "A message from Marisa" — worth keeping on merit.)</p>
+    <div class="tags"><span class="tag">Neil Patel</span><span class="tag">Data: 41% brand-pull</span></div>
+  </div></div>
+</section>
+
+<!-- PROBLEM / IDENTITY -->
+<section>
+  <div class="split">
+    <div class="txt">
+      <div class="eyebrow">This Might Be You</div>
+      <h2>You've helped people your whole life. Something in you knows you're meant to go deeper.</h2>
+      <p>Maybe you're a nurse, a coach, a therapist, a healer — or you've just closed a long chapter and you're asking, <em>"what now?"</em> You've read the books. You've done the inner work. And you've watched people stay stuck for years in talk therapy that never quite reaches the root.</p>
+      <p>A quiet voice keeps asking: <em>What if I could create the kind of breakthrough people wait a lifetime for — sometimes in a single session? What if this is the work I was actually meant to do?</em></p>
+      <p>The only thing standing between you and that life isn't talent, or age, or "experience." It's a proven method — and someone credible enough to teach it to you properly.</p>
+    </div>
+    <div class="ph tall">IMAGE — Warm, aspirational photo of your avatar (a mid-life practitioner) mid-session with a client.</div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Problem / Identity</span>
+    <p><b>Principle — Fladlien "twist the knife" + Robbins 6 Human Needs:</b> agitate the <em>reader's</em> own pain and speak to Significance, Growth and Contribution — the needs a second-act career answers.</p>
+    <p><b>Purpose:</b> make the reader feel deeply understood so the offer lands as the obvious escape.</p>
+    <p><b>How I got here:</b> this was the audit's single highest-leverage fix — the original agitated the future client's pain, not the buyer's. Your data: median age 51, many nurses/coaches/therapists and "next chapter" seekers, so the copy names exactly them.</p>
+    <div class="tags"><span class="tag">Fladlien</span><span class="tag">Robbins</span><span class="tag">Data: age 51, helping pros</span></div>
+  </div></div>
+</section>
+
+<!-- MECHANISM -->
+<section class="deep-sec">
+  <div class="wrap center">
+    <div class="eyebrow">Introducing the Method</div>
+    <h2>The McKenna Method™ — Rapid Behavioural Change</h2>
+    <p class="lead" style="max-width:70ch;margin:0 auto">Traditional therapy works at the speed of conversation. Paul's approach works at the speed of the subconscious — the layer where habits, fears and beliefs are actually stored. That's why change that used to take years can happen in weeks, and sometimes in a single session.</p>
+    <div class="vs">
+      <div class="col old"><h4>The Old Way</h4><ul><li>Months or years of talk that circles the problem</li><li>Insight without lasting behavioural change</li><li>Relies on willpower the client doesn't have</li><li>Client stays dependent, session after session</li></ul></div>
+      <div class="mid">→</div>
+      <div class="col new"><h4>The McKenna Method™</h4><ul><li>Speaks directly to the subconscious where change lives</li><li>Rapid, felt shifts — anchoring, Havening, trance work</li><li>Rewires the pattern, not just the story about it</li><li>Phobias eased in ~60 minutes; addictions at the root</li></ul></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — The Mechanism</span>
+    <p><b>Principle — Brunson "New Opportunity" + Fladlien proof-of-concept:</b> don't sell a better version of the old thing; name a new vehicle and contrast it with the old way so alternatives feel obsolete.</p>
+    <p><b>Purpose:</b> justify why <em>this</em> method works when talk therapy didn't, and differentiate from every other cert.</p>
+    <p><b>How I got here:</b> competitors (Marisa's "RTT®," "results in 1–3 sessions") win by naming a trademarked mechanism; the audit flagged that yours was unnamed. "The McKenna Method™" is a suggested name for your trademark team to finalise.</p>
+    <div class="tags"><span class="tag">Brunson</span><span class="tag">Fladlien</span><span class="tag">Competitor benchmark</span></div>
+  </div></div>
+</section>
+
+<!-- OUTCOMES -->
+<section>
+  <div class="wrap center">
+    <div class="eyebrow">What You'll Be Able To Do</div>
+    <h2>Six transformations you'll be trained to create</h2>
+    <p class="lead" style="max-width:60ch;margin:0 auto 30px">For your clients — and, first, for yourself.</p>
+    <div class="out" style="text-align:left">
+      <div class="o"><div class="t">Quiet anxious minds</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Reframe the triggers behind anxiety and stress, installing calm that holds.</p></div>
+      <div class="o"><div class="t">End addictive behaviours</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Break the grip of smoking, overeating and other habits with Paul's signature method.</p></div>
+      <div class="o"><div class="t">Heal emotional trauma</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Gently reach the root of past wounds and dissolve long-held grief.</p></div>
+      <div class="o"><div class="t">Build unshakable confidence</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Erase self-doubt and install natural confidence — social, professional, on stage.</p></div>
+      <div class="o"><div class="t">Cure phobias &amp; panic</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Learn the technique that eases most phobias in an hour or less.</p></div>
+      <div class="o"><div class="t">Unlock peak performance</div><p class="sans" style="font-size:.94rem;color:var(--ink2);margin:0">Remove the mental blocks limiting focus, flow and fulfilment — including your own.</p></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Outcomes</span>
+    <p><b>Principle — Hormozi dream-outcome specificity:</b> concrete, believable results ("phobia in ~60 minutes") outsell vague promises ("feel better").</p>
+    <p><b>Purpose:</b> let the reader picture the exact powers they'll hold — the "after" state.</p>
+    <p><b>How I got here:</b> pulled straight from your product's six trained outcomes; 35% of applicants say their driver is "helping/serving others," so results are framed as what they'll do <em>for people</em>.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Data: 35% help-others</span></div>
+  </div></div>
+</section>
+
+<!-- CTA BAND 1 -->
+<div class="cta-band">
+  <div class="in">
+    <h3>Not sure yet? That's exactly what the refundable deposit is for.</h3>
+    <p>Hold your seat for <span class="g">$200</span> while you decide. Fully refundable. Applies to your tuition.</p>
+    <a href="#apply" class="btn big">Reserve My Seat</a>
+  </div>
+</div>
+<div class="wrap"><div class="why">
+  <span class="why-lbl">Why this element — Mid-page CTA band</span>
+  <p><b>Principle — repeated single CTA + commitment reframe:</b> re-offer the action at the moment desire is rising, and lower the bar by naming the "reserve now, decide later" logic.</p>
+  <p><b>Purpose:</b> catch buyers who are ready mid-page and pre-empt the "I'll think about it" exit.</p>
+  <p><b>How I got here:</b> deposit-conversion strategy — reduce the cost of "yes" every time we ask.</p>
+  <div class="tags"><span class="tag">Deposit-conversion focus</span></div>
+</div></div>
+
+<!-- TRAINING JOURNEY -->
+<section>
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">How It Works</div><h2>Your complete training journey</h2>
+      <p class="lead" style="max-width:60ch;margin:0 auto">Just 3 hours a week, on your schedule — built around a busy mid-life.</p></div>
+    <div style="max-width:720px;margin:24px auto 0">
+      <div class="step"><div class="num-ic">1</div><div><h3>World-class training on demand</h3><p class="sans" style="margin:.2em 0 0;color:var(--ink2)">Bite-sized, expertly produced lessons from Paul you can access anytime, anywhere.</p></div></div>
+      <div class="step"><div class="num-ic">2</div><div><h3>Live coaching &amp; Q&amp;A</h3><p class="sans" style="margin:.2em 0 0;color:var(--ink2)">Regular live sessions with master coaches so you're never practising in the dark.</p></div></div>
+      <div class="step"><div class="num-ic">3</div><div><h3>Peer labs + real demonstrations</h3><p class="sans" style="margin:.2em 0 0;color:var(--ink2)">Practise the techniques on real people in a safe cohort, and watch Paul work.</p></div></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Training journey</span>
+    <p><b>Principle — Hormozi effort/sacrifice reduction:</b> show the path is simple and low-time ("3 hours a week"), shrinking the perceived effort in the value equation.</p>
+    <p><b>Purpose:</b> answer "how does this actually work, and can I fit it in?" before it becomes an objection.</p>
+    <p><b>How I got here:</b> your audience skews 40–70 with jobs and families; time is their top practical worry, so the delivery model is made explicit and easy.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Data: busy mid-life avatar</span></div>
+  </div></div>
+</section>
+
+<!-- BUSINESS INFRASTRUCTURE / BONUSES (restored, full) -->
+<section class="deep-sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">You Don't Just Learn The Skill — You Build The Practice</div>
+      <h2>Complete business infrastructure, included</h2>
+      <p class="lead" style="max-width:66ch;margin:0 auto 28px">A certification without clients is just a certificate. So you also get everything needed to turn the skill into a living.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3 class="dh">Start Your Coaching Business</h3><p class="sans">A 21-day program to define your offer, pinpoint your ideal client, and land your first paying client.</p></div>
+      <div class="card"><h3 class="dh">Grow Your Coaching Business</h3><p class="sans">A 4-week system for a steady, predictable stream of clients — no more guessing where the next one comes from.</p></div>
+      <div class="card"><h3 class="dh">Digital AI Business Assistant</h3><p class="sans">An AI assistant trained on proven coaching principles to help craft content, frameworks and offers.</p></div>
+      <div class="card"><h3 class="dh">Business Accelerator Live Event</h3><p class="sans">A live virtual event on attracting high-value clients and building scalable offers with confidence.</p></div>
+      <div class="card"><h3 class="dh">Coach Membership &amp; Quests</h3><p class="sans">Ongoing training from world-class coaches to keep sharpening your craft long after you certify.</p></div>
+      <div class="card"><h3 class="dh">Private Practitioner Community</h3><p class="sans">A members-only network for referrals, collaboration and lifelong friendships with fellow practitioners.</p></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Bonuses / Business infrastructure</span>
+    <p><b>Principle — Hormozi value stack:</b> bonuses that solve the <em>next</em> problem (getting clients) multiply perceived value and make the price feel small against the outcome.</p>
+    <p><b>Purpose:</b> sell the income/career result, not just the skill — and stack tangible value that justifies $3,799.</p>
+    <p><b>How I got here:</b> you flagged I'd shrunk this — restored to a full section. It speaks directly to the 18% who want a new income/second act and the 41% already in practice adding a revenue stream. (Marisa leans on "business infrastructure" for the same reason.)</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Data: 18% income · 41% practitioners</span></div>
+  </div></div>
+</section>
+
+<!-- CURRICULUM (restored, fully visible) -->
+<section>
+  <div class="narrow">
+    <div class="center"><div class="eyebrow">The Curriculum</div><h2>16 weeks, four parts, one complete practitioner</h2>
+      <p class="lead" style="max-width:60ch;margin:0 auto">Exactly what you'll master, month by month.</p></div>
+    <div style="margin-top:22px">
+      <div class="mod"><div class="pt">Part 1 · Month 1</div><h3>The foundations of transformational hypnotherapy</h3><ul>
+        <li>The State-Behaviour Model that shapes all human emotion — and how to move someone from one state to another in seconds</li>
+        <li>Anchoring: use simple gestures to awaken positive emotion on command</li>
+        <li>The true power of language as a gateway to lasting subconscious change</li></ul></div>
+      <div class="mod"><div class="pt">Part 2 · Month 2</div><h3>The science &amp; skill set of behavioural change</h3><ul>
+        <li>Interrupt patterns of self-sabotage at the root and reverse them</li>
+        <li>Hypnotherapy for goal achievement — rewiring people to follow through with ease</li>
+        <li>The touch-based Havening technique to soothe emotional pain in minutes</li></ul></div>
+      <div class="mod"><div class="pt">Part 3 · Month 3</div><h3>Inducing deeper states &amp; deeper transformation</h3><ul>
+        <li>Safely guide clients into deep trance for profound, positive outcomes</li>
+        <li>Identity shifts: help clients adopt the traits of their role models</li>
+        <li>Paul's signature addiction method — smoking, overeating, gambling, at the core</li></ul></div>
+      <div class="mod"><div class="pt">Part 4 · Month 4</div><h3>Mastering hypnotherapy as a practice &amp; business</h3><ul>
+        <li>Cure a phobia in 60 minutes; calm panic attacks and loss of control</li>
+        <li>The 5 ingredients of a profitable, scalable hypnotherapy business — from Paul's own plan</li>
+        <li>Graduate as a fully-fledged certified hypnotherapist with the confidence to serve</li></ul></div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Full curriculum (now visible, not hidden)</span>
+    <p><b>Principle — Hormozi curiosity+benefit specificity + Patel proof of substance:</b> concrete, benefit-led detail signals real depth and justifies a premium price.</p>
+    <p><b>Purpose:</b> prove there's genuine mastery here (not fluff), and give the analytical mid-life buyer the substance they need to commit.</p>
+    <p><b>How I got here:</b> you asked why I'd removed it — I'd wrongly collapsed it into an accordion, which the audit itself warned against ("best proof sits inside collapsed accordions where scanners never see them"). It's fully visible again.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Neil Patel</span><span class="tag">Fixes prior misstep</span></div>
+  </div></div>
+</section>
+
+<!-- MEET PAUL -->
+<section>
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">Your Trainer</div><h2>Meet Paul McKenna, PhD</h2></div>
+    <div class="bio-grid" style="margin-top:20px">
+      <div class="ph tall">PHOTO — Paul McKenna, authoritative portrait</div>
+      <div>
+        <p class="lead" style="margin-top:0">Widely regarded as the world's #1 hypnotherapist, and a behavioural scientist who has helped millions.</p>
+        <p class="sans" style="color:var(--ink2)">Paul has personally trained thousands of hypnotherapists and worked one-to-one with figures including Ellen DeGeneres, David Bowie, Roger Daltrey and James Corden. With over <b>12 million books sold</b> and regular appearances on The Ellen Show, Good Morning America and Dr. Oz, this is his premier certification — a rare chance to learn directly from the person widely considered the very best.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Meet Paul</span>
+    <p><b>Principle — Patel authority proof (top of the proof hierarchy):</b> borrowed credibility from a recognised expert transfers trust to the program.</p>
+    <p><b>Purpose:</b> make the teacher's stature the reason to believe the outcome is achievable.</p>
+    <p><b>How I got here:</b> Paul is your single biggest differentiator and the #1 stated reason people apply — so his authority gets a dedicated section, mirroring the "award-winning trainer" block competitors use.</p>
+    <div class="tags"><span class="tag">Neil Patel</span><span class="tag">Data: 41% brand-pull</span></div>
+  </div></div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section class="deep-sec">
+  <div class="wrap">
+    <div class="center"><div class="eyebrow">Success Stories</div><h2>What graduates say</h2></div>
+    <div class="grid g3" style="margin-top:26px">
+      <div class="tcard"><div class="stars">★★★★★</div><div class="q">"I had blocks coming into this training I didn't even realise — blocks that were stopping me from building my business. What I've gained has surpassed my expectations."</div><div class="who"><b>Rebecca Klepic</b>Canada</div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><div class="q">"Truly the Rolls Royce of trainings. Paul is a true master — he gave us an entire toolchest of techniques and a comprehensive overview of a multitude of methods."</div><div class="who"><b>Kerry Fisher</b>Writer · United States</div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><div class="q">"I came with an open mind and left with far deeper resources than I imagined. It changed how I work — and how I see myself."</div><div class="who"><b>Johanna Brooks</b>United Kingdom</div></div>
+    </div>
+    <p class="note" style="background:rgba(195,154,77,.12);border-color:#5b4a7d;color:#c9b78e">Build note: swap in 6–9 <em>verified</em> stories, prioritising measurable/identity proof ("first paid client within 3 weeks," "from burned-out nurse to a full practice in 7 months") and at least one short video.</p>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Success stories (placed before price)</span>
+    <p><b>Principle — Patel transformation/identity testimonials, positioned to prime the price:</b> put the strongest proof <em>just before</em> the offer so belief is highest at the moment of the ask.</p>
+    <p><b>Purpose:</b> let peers do the selling and pre-empt "will this work for someone like me?"</p>
+    <p><b>How I got here:</b> the audit found testimonials clustered/broken at the very bottom of the original; these are your real quotes, repositioned, with a note to add measurable and video proof.</p>
+    <div class="tags"><span class="tag">Neil Patel</span><span class="tag">Audit fix</span></div>
+  </div></div>
+</section>
+
+<!-- OFFER + FULL PRICE TRANSPARENCY + DEPOSIT PIVOT -->
+<section>
+  <div class="wrap center">
+    <div class="eyebrow">Everything You Get &amp; What It Costs</div>
+    <h2>Full transparency: here's the program, the value, and the price</h2>
+    <div class="offer" style="margin-top:24px">
+      <div class="top"><div class="dh">The Certified Hypnotherapist Program</div><p class="sans" style="margin:6px 0 0;color:#d7cfe4">16 weeks with Paul McKenna · IAPCP accredited</p></div>
+      <div class="body">
+        <div class="row"><span>16-Week Certification &amp; Training with Paul McKenna</span><span class="v">$18,000</span></div>
+        <div class="row"><span>Live Q&amp;A + Peer Coaching Labs</span><span class="v">$4,000</span></div>
+        <div class="row"><span>Therapy Demonstration Vault</span><span class="v">$3,000</span></div>
+        <div class="row"><span>Start &amp; Grow Your Coaching Business (2 programs)</span><span class="v">$4,000</span></div>
+        <div class="row"><span>Digital AI Business Assistant</span><span class="v">$2,000</span></div>
+        <div class="row"><span>Coach Membership + Practitioner Community</span><span class="v">$2,999</span></div>
+        <div class="row"><span>Business Accelerator Live Event</span><span class="v">$2,000</span></div>
+      </div>
+      <div class="totals">
+        <div class="tv"><span>Total value</span><span class="strike">$35,999</span></div>
+        <div class="tv"><span><b>Full certification tuition — Members</b></span><span><b>$3,799</b> &nbsp;<span style="color:var(--mut)">or 4 × $1,099</span></span></div>
+        <div class="tv"><span>Full certification tuition — Non-members</span><span>$4,499 &nbsp;<span style="color:var(--mut)">or 4 × $1,229</span></span></div>
+      </div>
+      <div class="pivot">
+        <div class="sans" style="font-weight:700;color:var(--ink2);font-size:.95rem">You don't pay that today. To hold your place, all you place now is:</div>
+        <div class="big-dep"><b>$200</b><span>refundable deposit</span></div>
+        <div class="sans" style="font-size:.9rem;color:var(--ink2)">Applies to your tuition · locks today's price &amp; your seat · fully refundable</div>
+      </div>
+      <div class="cta">
+        <a href="#apply" class="btn big">Reserve My Seat — $200 Deposit</a>
+        <div class="micro">Backed by the 15-day money-back guarantee. Decide on the full tuition with zero pressure.</div>
+      </div>
+    </div>
+    <p class="note"><em>Build note: confirm exact member/non-member tuition, per-item values (should sum cleanly to the headline total), and whether "total value" is the figure legal has approved.</em></p>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Offer &amp; price transparency</span>
+    <p><b>Principle — Hormozi Grand Slam Offer (value stack, price anchor, reason-why) + honest framing:</b> show the full stacked value, anchor the real tuition against it, <em>then</em> present the deposit as the first step toward that price — never as a substitute for it.</p>
+    <p><b>Purpose:</b> build irresistible value and be fully transparent about the real cost, while keeping the immediate ask small.</p>
+    <p><b>How I got here:</b> you asked for full-price transparency — so both member and non-member tuition are shown in full, alongside the $200 deposit. Deliberately the opposite of competitors who hide price; your guarantee makes transparency safe.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Your instruction: full-price transparency</span></div>
+  </div></div>
+</section>
+
+<!-- WHY RESERVE NOW -->
+<section class="tight">
+  <div class="narrow">
+    <div class="eyebrow center">The Smart Move</div>
+    <h2 class="center">On the fence? Reserving is the low-risk choice — here's why</h2>
+    <ul class="whylist">
+      <li><div class="ck">✓</div><div><b>Lock today's tuition</b> before the next price increase.</div></li>
+      <li><div class="ck">✓</div><div><b>Hold one of a limited number of seats</b> — cohorts are intentionally capped.</div></li>
+      <li><div class="ck">✓</div><div><b>Start immediately</b> with instant access to onboarding while you decide.</div></li>
+      <li><div class="ck">✓</div><div><b>Zero pressure</b> — it's fully refundable, so the worst case is you get your $200 back.</div></li>
+    </ul>
+    <p class="center" style="margin-top:8px">The people who wait rarely lose the <em>decision</em>. They lose the seat, or the price.</p>
+    <div class="center" style="margin-top:14px"><a href="#apply" class="btn big">Reserve My Seat — $200 Refundable</a></div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — "Why reserve now"</span>
+    <p><b>Principle — loss aversion (Cialdini) + Fladlien pre-close reframe:</b> make reserving the rational default by framing the true risk as losing the seat/price, not losing money (there's no money risk).</p>
+    <p><b>Purpose:</b> convert the large "interested but not 100% sure" segment — the exact people a refundable deposit is designed for.</p>
+    <p><b>How I got here:</b> unique to a refundable-deposit funnel — the logically correct move <em>is</em> "reserve now, decide later," so the page says so plainly.</p>
+    <div class="tags"><span class="tag">Cialdini</span><span class="tag">Fladlien</span><span class="tag">Deposit-conversion focus</span></div>
+  </div></div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="tight">
+  <div class="narrow">
+    <div class="card" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:left">
+      <div class="seal">15-DAY<br>MONEY<br>BACK</div>
+      <div style="flex:1;min-width:260px">
+        <div class="eyebrow" style="color:var(--teal-d)">Zero-Risk, Both Ways</div>
+        <h2 style="font-size:1.45rem;margin:.2em 0 .3em">Your $200 is refundable now — and the whole program is refundable for 15 days.</h2>
+        <p class="sans" style="color:var(--ink2);margin:0">Reserve today with nothing to lose. Change your mind before the cohort starts? Full deposit refund. Step inside and decide it isn't for you within 15 days? Full tuition refund, no questions asked. The risk is entirely on us.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Guarantee</span>
+    <p><b>Principle — Hormozi risk reversal:</b> the stronger the guarantee, the more the buyer says yes; here it works twice (deposit now, tuition later).</p>
+    <p><b>Purpose:</b> remove the final financial fear on both the small ask and the big one.</p>
+    <p><b>How I got here:</b> this is a real competitive <em>advantage</em> — Marisa's RTT states "results cannot be guaranteed," so we amplify what they can't offer.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Competitor advantage</span></div>
+  </div></div>
+</section>
+
+<!-- URGENCY -->
+<section class="deep-sec urg tight">
+  <div class="narrow center">
+    <span class="chip">◷ Limited enrollment · seats capped to protect coaching quality</span>
+    <h2 style="color:#fff;margin:18px 0 .3em">The next cohort is filling now</h2>
+    <p class="lead">Reserve your seat today — your $200 deposit holds your place and applies to your tuition.</p>
+    <p class="sans" style="color:#c9bce0;font-size:.9rem">Applications close <b style="color:var(--gold)">August 28, 2026</b> · Cohort begins <b style="color:var(--gold)">September 15, 2026</b><br><span style="color:#9a8cb8">(Build note: set real, current dates — never show an expired countdown.)</span></p>
+    <a href="#apply" class="btn big" style="margin-top:10px">Reserve Before Enrollment Closes</a>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Urgency</span>
+    <p><b>Principle — Hormozi/Cialdini scarcity (real, never fake):</b> a genuine deadline and capped cohort convert "later" into "now."</p>
+    <p><b>Purpose:</b> give a concrete reason to act today rather than bookmarking the page.</p>
+    <p><b>How I got here:</b> the audit flagged the original's <em>broken</em> countdown (a past date) as trust-destroying — so this uses real, editable cohort dates and is explicitly labelled to keep current.</p>
+    <div class="tags"><span class="tag">Hormozi</span><span class="tag">Cialdini</span><span class="tag">Audit fix</span></div>
+  </div></div>
+</section>
+
+<!-- CLOSE -->
+<section>
+  <div class="split rev">
+    <div class="ph tall">IMAGE — Aspirational "after" moment: your graduate confidently running a session; a client whose life just changed.</div>
+    <div class="txt">
+      <div class="eyebrow">One Decision Away</div>
+      <h2>Picture yourself 90 days from now</h2>
+      <p>You've just guided your first client out of a fear they've carried for twenty years — and watched their face change in real time. You know, without a doubt, that you can do this.</p>
+      <p>A year from now, this isn't a course you once took. It's who you are: the person people come to when they're finally ready to change their life.</p>
+      <p>You don't have to be certain today. You just have to hold your seat. Everything else, you can decide from the inside — fully protected.</p>
+      <a href="#apply" class="btn big" style="margin-top:6px">Reserve My Seat — $200 Deposit</a>
+      <div class="micro">Instant access · Fully refundable · Applies to tuition</div>
+    </div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — The close</span>
+    <p><b>Principle — Brunson future-pacing + Robbins identity close:</b> make the reader <em>feel</em> the after-state, then frame buying as a decision about who they are, not what they purchase.</p>
+    <p><b>Purpose:</b> deliver the emotional final push and align identity with taking action.</p>
+    <p><b>How I got here:</b> the original page had <em>no</em> close at all — it ended on steps and an FAQ. For warm, fence-sitting buyers, this is where the deposit gets placed.</p>
+    <div class="tags"><span class="tag">Brunson</span><span class="tag">Robbins</span><span class="tag">Audit fix (was missing)</span></div>
+  </div></div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section id="apply" class="deep-sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Reserve Your Seat</div>
+      <h2>Hold your place for $200</h2>
+      <p class="lead" style="max-width:56ch;margin:0 auto 24px">A fully-refundable $200 deposit reserves your seat in the next cohort and applies to your tuition. <b>No approval process — the moment you reserve, the seat is yours.</b></p>
+    </div>
+    <div class="formwrap">
+      <div class="field"><label>Full name</label><input type="text" placeholder="Your name"></div>
+      <div class="field"><label>Email address</label><input type="email" placeholder="you@email.com"></div>
+      <div class="field"><div class="row2">
+        <div><label>Phone</label><input type="tel" placeholder="+1 ..."></div>
+        <div><label>Country</label><input type="text" placeholder="Country"></div>
+      </div></div>
+      <a href="#" class="btn big" style="width:100%;text-align:center">Secure My Seat — $200 Refundable Deposit</a>
+      <div class="micro center">🔒 Secure checkout · Fully refundable · Applies to tuition · 15-day guarantee</div>
+      <div class="whatnext">
+        <div class="wn"><div class="n">1</div><div><b>Your seat is reserved instantly</b> — the $200 applies to your tuition.</div></div>
+        <div class="wn"><div class="n">2</div><div><b>You get access within minutes</b> to onboarding and your first materials.</div></div>
+        <div class="wn"><div class="n">3</div><div><b>Choose your plan when ready</b> — pay in full or in 4 easy payments.</div></div>
+        <div class="wn"><div class="n">4</div><div><b>Fully protected</b> — refund the deposit anytime before the cohort starts, or the tuition within 15 days.</div></div>
+      </div>
+    </div>
+    <p class="center" style="margin-top:16px"><a href="#" class="sans" style="color:var(--gold)">Prefer to talk it through first? Book a free call with an advisor →</a></p>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — Application / deposit form</span>
+    <p><b>Principle — friction reduction + Brunson "what happens next":</b> minimum fields, one button, and a clear post-click roadmap remove last-second hesitation.</p>
+    <p><b>Purpose:</b> complete the conversion the entire page has been building toward.</p>
+    <p><b>How I got here:</b> your instruction — a $200 deposit with <em>no</em> restrictions or approval gating; so all "we'll review your application / if accepted" language is removed and replaced with "the seat is yours instantly."</p>
+    <div class="tags"><span class="tag">Brunson</span><span class="tag">Your instruction: no approval gating</span></div>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="narrow">
+    <div class="center"><div class="eyebrow">Questions</div><h2>Before you reserve</h2></div>
+    <div style="margin-top:22px">
+      <details class="faq" open><summary>Is the $200 deposit really refundable?</summary><div class="a">Yes — 100%. If you change your mind for any reason before the cohort begins, we refund it in full. And it's not an extra fee: if you go ahead, every dollar applies to your tuition.</div></details>
+      <details class="faq"><summary>Am I committing to the full price if I reserve?</summary><div class="a">No. The deposit simply holds your seat and locks today's price. You decide on the full tuition afterward — with no pressure — and you're covered by a 15-day money-back guarantee once it begins.</div></details>
+      <details class="faq"><summary>What's the full price of the certification?</summary><div class="a">Full tuition is $3,799 for Mindvalley members (or 4 payments of $1,099), and $4,499 for non-members (or 4 payments of $1,229). Your $200 deposit applies toward whichever you choose.</div></details>
+      <details class="faq"><summary>Is there an application or approval process?</summary><div class="a">None. The moment you reserve, the seat is yours. No forms to be reviewed, no waiting to be "accepted."</div></details>
+      <details class="faq"><summary>What if I have no experience? Can I really do this?</summary><div class="a">Yes — most of our 4,000+ graduates started exactly where you are. The 16 weeks take you from your first induction to your first paid client, step by step, with live support throughout.</div></details>
+      <details class="faq"><summary>I'm busy — how much time does it take?</summary><div class="a">About 3 hours a week, on your own schedule. Lessons are on-demand and bite-sized; live sessions are recorded.</div></details>
+      <details class="faq"><summary>Is the certification accredited?</summary><div class="a">Yes — accredited by the IAPCP, giving you recognised credibility as you build your practice.</div></details>
+    </div>
+    <div class="center" style="margin-top:28px"><a href="#apply" class="btn big">Reserve My Seat — $200 Refundable Deposit</a></div>
+  </div>
+  <div class="wrap"><div class="why">
+    <span class="why-lbl">Why this section — FAQ (deposit-first order)</span>
+    <p><b>Principle — Fladlien objection handling:</b> answer the specific objections that block <em>this</em> conversion, in priority order.</p>
+    <p><b>Purpose:</b> catch "almost-buyers" and remove the final doubt before they leave.</p>
+    <p><b>How I got here:</b> reordered to lead with the deposit/refund/commitment questions (the objections to <em>this</em> page's ask), then full-price transparency, then the classic "no experience / worth it" questions from your applicant data.</p>
+    <div class="tags"><span class="tag">Fladlien</span><span class="tag">Deposit-conversion focus</span></div>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap center">
+    <p style="margin:0 0 6px">The Paul McKenna Hypnotherapist Certification · IAPCP Accredited</p>
+    <p style="margin:0;color:#7d7196">Design mockup for internal review. Toggle "Strategy notes" (bottom-right) to hide the blue rationale boxes before sharing externally. Images are placeholders; testimonials to be replaced with verified graduate stories; prices &amp; dates to be confirmed. *VAT may apply per billing address.</p>
+  </div>
+</footer>
+
+<script>
+  var fab=document.getElementById('notesFab');
+  fab.addEventListener('click',function(){document.body.classList.toggle('notes-on');});
+</script>
+</body>
+</html>
