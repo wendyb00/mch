@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCH Seminar 2026 — Attendee Insights & Pitch Strategy</title>
+<style>
+  :root{
+    --page:#f9f9f7; --surface:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
+    --series-1:#2a78d6; --series-1-soft:#cde2fb;
+    --good:#0ca30c; --neutral:#b7b6ae; --accent:#eb6834;
+    --track:#eef0f2;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
+    --series-1:#3987e5; --series-1-soft:#184f95;
+    --good:#0ca30c; --neutral:#4a4a46; --accent:#d95926;
+    --track:#242423;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--page); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 80px}
+  header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-size:30px;line-height:1.2;margin:6px 0 8px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--ink2);font-size:15px;max-width:640px}
+  .toggle{border:1px solid var(--border);background:var(--surface);color:var(--ink2);
+    border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .toggle:hover{color:var(--ink)}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-weight:700;margin:52px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--grid)}
+  h3{font-size:17px;margin:0 0 4px;font-weight:650}
+  p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+  p.lead{color:var(--ink);font-size:16px}
+  strong{color:var(--ink);font-weight:650}
+
+  /* stat tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .tile{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 16px}
+  .tile .num{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1}
+  .tile .num.accent{color:var(--series-1)}
+  .tile .lbl{margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.35}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+  /* chart card */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 22px 12px}
+  .card .cap{font-size:13px;color:var(--muted);margin:2px 0 18px}
+  .bars{display:flex;flex-direction:column;gap:13px}
+  .row{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center}
+  .rl{font-size:13.5px;color:var(--ink);text-align:right;line-height:1.25}
+  .track{position:relative;background:var(--track);border-radius:6px;height:26px;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--series-1);
+    display:flex;align-items:center;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .fill.soft{background:var(--series-1-soft)}
+  .fill.good{background:var(--good)}
+  .fill.neutral{background:var(--neutral)}
+  .val{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);
+    font-size:13px;font-weight:650;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .val.inside{left:auto;right:8px;color:#fff;transform:translateY(-50%)}
+  .row:hover .fill{filter:brightness(1.05)}
+  @media(max-width:720px){.row{grid-template-columns:120px 1fr}.rl{font-size:12px}}
+
+  .note{font-size:13px;color:var(--muted);background:var(--surface);border:1px dashed var(--border);
+    border-radius:12px;padding:14px 16px;margin-top:26px}
+
+  /* insight blocks */
+  .insight{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--grid)}
+  .insight:last-child{border-bottom:none}
+  .dot{flex:0 0 30px;height:30px;border-radius:8px;background:var(--series-1);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .insight .body{flex:1}
+
+  /* segment table */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;background:var(--surface);
+    border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--grid)}
+  th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--page)}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:650;color:var(--ink);white-space:nowrap}
+  .pill{display:inline-block;font-size:11px;font-weight:650;padding:2px 9px;border-radius:999px;
+    background:var(--series-1-soft);color:var(--series-1);margin-top:4px}
+  :root[data-theme="dark"] .pill{color:#cde2fb}
+
+  .rec{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--series-1);
+    border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .rec h3{margin-bottom:6px}
+  .rec .q{color:var(--ink);font-style:italic}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">MV Certified Hypnotherapist · Post-Seminar Survey</div>
+      <h1>Who signed up — and how to pitch the certification</h1>
+      <p class="sub">Analysis of the MCH Seminar 2026 sign-up survey: attendee profiles, why they came, their appetite for a career or side income, and a positioning strategy for the certification offer.</p>
+    </div>
+    <button class="toggle" onclick="toggleTheme()">◐ Theme</button>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="num accent">1,918</div><div class="lbl">survey responses analysed</div></div>
+    <div class="tile"><div class="num accent">63%</div><div class="lbl">open to turning this into a career or side income</div></div>
+    <div class="tile"><div class="num accent">~85%</div><div class="lbl">are <em>not</em> in a helping profession today — this is a newcomer audience</div></div>
+    <div class="tile"><div class="num accent">1 in 9</div><div class="lbl">named Paul McKenna as their reason for joining</div></div>
+  </div>
+
+  <p class="note"><strong>The headline:</strong> attendees came to <strong>transform themselves</strong> — weight, money mindset, confidence — not to learn a profession. Yet <strong>~6 in 10 are open to earning from it</strong>. Pitch the certification as <em>transform yourself first, monetise second</em> — not "become a professional therapist."</p>
+
+  <h2>Who are the attendees?</h2>
+  <p>Most respondents are everyday personal-growth seekers, not existing practitioners. Only about 15% already work as coaches or therapists/healers — the other 85% are newcomers, with large blocks of corporate professionals and retirees, and many who don't define themselves by a job at all.</p>
+
+  <div class="card">
+    <h3>What best describes what you do?</h3>
+    <div class="cap">Share of the 1,882 who answered · free-text responses grouped into categories</div>
+    <div class="bars" id="roles"></div>
+  </div>
+
+  <h2>Why did they sign up?</h2>
+  <p>Their stated motivations are overwhelmingly <strong>self-directed</strong>. Money/abundance mindset, weight loss and confidence dominate — almost all framed around fixing their <em>own</em> life. Only ~1% spontaneously mentioned helping others, and under 3% mentioned a career change. Paul McKenna is a genuine magnet.</p>
+
+  <div class="card">
+    <h3>Themes in "what made you sign up?"</h3>
+    <div class="cap">Share of the 1,892 open-text answers mentioning each theme · answers can count in more than one</div>
+    <div class="bars" id="themes"></div>
+  </div>
+
+  <h2>Appetite to earn from it</h2>
+  <p>Asked directly whether they'd considered turning personal growth or healing into a career or side income, the "Yes" camp is nearly 3× the "No" camp. The intent to monetise is real and latent — it just isn't what brought them in the door.</p>
+
+  <div class="card">
+    <h3>"Have you ever considered turning personal growth or healing into a career or side income?"</h3>
+    <div class="cap">Share of the 1,877 who answered</div>
+    <div class="bars" id="career"></div>
+  </div>
+
+  <h2>What it means — 4 insights</h2>
+
+  <div class="insight"><div class="dot">1</div><div class="body">
+    <h3>This is a self-help buyer, not a career-changer (yet)</h3>
+    <p>They enrolled to fix confidence, weight and money blocks. "Become a professional hypnotherapist" is the wrong lead — it feels out of reach to a retiree or a salesperson who wanted to lose 10 pounds. Meet them on the transformation they came for.</p>
+  </div></div>
+
+  <div class="insight"><div class="dot">2</div><div class="body">
+    <h3>The income door is already open — you just give permission</h3>
+    <p>With 63% saying yes to a career or side income, you don't need to hard-sell a new job. Frame it as a natural <em>"and then"</em>: once you've changed your own life, helping others do the same — and getting paid — is the obvious next step.</p>
+  </div></div>
+
+  <div class="insight"><div class="dot">3</div><div class="body">
+    <h3>"Could someone like me really do this?" is the silent objection</h3>
+    <p>85% have no clinical background. Lead with <strong>no experience required</strong>, a clear step-by-step path, and Paul McKenna's method as the credibility anchor — his name is doing heavy lifting in the data.</p>
+  </div></div>
+
+  <div class="insight"><div class="dot">4</div><div class="body">
+    <h3>Segment the income angle by life stage</h3>
+    <p>Retirees want purpose and an encore chapter; corporate professionals want a flexible escape hatch; the small pool of existing coaches/therapists is your warmest, highest-intent segment and deserves its own track.</p>
+  </div></div>
+
+  <h2>How to pitch the certification</h2>
+
+  <div class="rec"><h3>1 · Lead with the transformation they came for</h3>
+    <p>Open on their own outcomes — confidence, releasing weight, unblocking money mindset. Position the cert as the deepest version of what they felt in the seminar.</p>
+    <p class="q">"You felt what one session can do. The certification is how you master these tools completely — first on yourself, for life."</p>
+  </div>
+
+  <div class="rec"><h3>2 · Bridge to income as the natural next step</h3>
+    <p>Use "side income," "new chapter," "on your own terms" — not "practice," "clients," or "caseload."</p>
+    <p class="q">"Once you've transformed your own life, the most natural next step is helping others do the same — and getting paid for it."</p>
+  </div>
+
+  <div class="rec"><h3>3 · Dissolve the "am I qualified?" fear early</h3>
+    <p>Feature <strong>no experience needed</strong>, the guided path, and Paul McKenna prominently as proof this is learnable by anyone.</p>
+  </div>
+
+  <div class="rec"><h3>4 · Echo their exact words</h3>
+    <p>Mirror the seminar promise into the cert promise: "rewrite your brain," "release the weight for good," "unblock abundance," "best version of yourself" — then extend to guiding someone else through the same breakthrough.</p>
+  </div>
+
+  <h2>Segment playbook</h2>
+  <table>
+    <thead><tr><th>Segment</th><th>Share</th><th>Angle to lead with</th></tr></thead>
+    <tbody>
+      <tr><td>Retired / semi-retired</td><td>~14%</td><td>Encore chapter, purpose, staying sharp, legacy — "the most meaningful work of your life."</td></tr>
+      <tr><td>Corporate / professional</td><td>~17%</td><td>Flexible side income & escape hatch — "build something that's yours, outside the 9-to-5."</td></tr>
+      <tr><td>Coaches, therapists, wellness pros <span class="pill">warmest lead</span></td><td>~21%</td><td>Premium-skill upsell — "add hypnotherapy to command higher fees and get faster client results." Give this group its own track.</td></tr>
+      <tr><td>Everyone else (unspecified, homemakers, between jobs)</td><td>~48%</td><td>Personal transformation first; income as a gentle, permission-giving "and then."</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p style="color:var(--muted)"><strong>Methodology &amp; caveats.</strong> Based on 1,918 non-empty responses to the MCH Seminar 2026 sign-up survey. Role and motivation figures are derived by keyword-classifying free-text answers, so treat them as directional (±a few points) rather than exact; motivation themes overlap and can double-count. Career-intent figures are cleaner (a near-yes/no question). A minority of responses were in languages other than English and were classified where possible. Prepared for the MV Certified Hypnotherapist campaign · Aug 2026.</p>
+  </footer>
+
+</div>
+
+<script>
+  const roles = [
+    ["Other / unspecified", 29.3],
+    ["Corporate / professional", 16.8],
+    ["Retired / semi-retired", 14.1],
+    ["Coach", 8.6],
+    ["Therapist / healer", 7.1],
+    ["Creative / wellness", 6.2],
+    ["Entrepreneur / owner", 5.6],
+    ["Educator / academic", 5.0],
+    ["Healthcare / caregiving", 5.0],
+    ["Homemaker / student / between", 2.2]
+  ];
+  const themes = [
+    ["Money / abundance mindset", 28.2],
+    ["Weight loss", 21.8],
+    ["Confidence / self-belief", 21.2],
+    ["Named Paul McKenna", 11.3],
+    ["Learn the skill / how it works", 9.7],
+    ["Purpose / best self", 8.4],
+    ["Anxiety / stress / trauma", 6.9],
+    ["Relationships", 4.3],
+    ["Career change", 2.8],
+    ["Help others", 1.1]
+  ];
+  const career = [
+    ["Yes", 63.2, "good"],
+    ["No", 19.7, "neutral"],
+    ["Unclear / other", 9.4, "soft"],
+    ["Maybe / someday", 7.7, "soft"]
+  ];
+
+  function render(id, data, max, colorKey){
+    const host = document.getElementById(id);
+    data.forEach(d=>{
+      const [label, val] = d;
+      const cls = colorKey ? d[2] : "";
+      const w = Math.max(2, (val/max)*100);
+      const inside = w > 22;
+      const row = document.createElement("div");
+      row.className = "row";
+      row.title = label + ": " + val + "%";
+      row.innerHTML = `<div class="rl">${label}</div>
+        <div class="track"><div class="fill ${cls}" style="width:0%">
+        <span class="val ${inside?'inside':''}">${val}%</span></div></div>`;
+      host.appendChild(row);
+      requestAnimationFrame(()=>{ setTimeout(()=>{ row.querySelector(".fill").style.width = w+"%"; }, 60); });
+    });
+  }
+  render("roles", roles, 30);
+  render("themes", themes, 30);
+  render("career", career, 65, true);
+
+  function toggleTheme(){
+    const r = document.documentElement;
+    r.setAttribute("data-theme", r.getAttribute("data-theme")==="dark" ? "light" : "dark");
+  }
+</script>
+</body>
+</html>
