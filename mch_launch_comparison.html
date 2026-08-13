@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCH Deposit Campaign — 2025 vs 2026 Launch Analysis</title>
+<style>
+  :root{
+    --surface-1:#fcfcfb; --plane:#f9f9f7;
+    --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+    --grid:#e1e0d9; --base:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --y25:#2a78d6;   /* 2025 = blue */
+    --y26:#eb6834;   /* 2026 = orange */
+    --good:#0ca30c; --crit:#d03b3b; --warn:#eda100;
+    --aqua:#1baf7a; --violet:#4a3aa7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:40px 26px 80px}
+  header h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+  header .sub{color:var(--ink2);font-size:15px;margin:0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--y26);
+    background:#fbe9df;border-radius:20px;padding:3px 11px;margin-bottom:14px}
+  section{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;
+    padding:26px 28px;margin-top:22px}
+  h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .n{color:var(--muted);font-weight:600;margin-right:9px}
+  .lead{color:var(--ink2);font-size:14.5px;margin:0 0 20px;max-width:80ch}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .tile{background:var(--plane);border:1px solid var(--border);border-radius:11px;padding:16px 16px}
+  .tile .lab{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .tile .val{font-size:27px;font-weight:700;margin:5px 0 2px;letter-spacing:-.02em}
+  .tile .d{font-size:13px;font-weight:600}
+  .up{color:var(--good)} .down{color:var(--crit)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+  th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
+  thead th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--base)}
+  tbody tr:last-child td{border-bottom:none}
+  .tot td{font-weight:700;border-top:1px solid var(--base)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:middle}
+  .b25{background:var(--y25)} .b26{background:var(--y26)}
+  .legend{display:flex;gap:20px;font-size:13px;color:var(--ink2);margin:2px 0 18px}
+  /* grouped bar chart */
+  .gchart{display:flex;flex-direction:column;gap:15px;margin:8px 0 4px}
+  .grow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px}
+  .grow .rl{font-size:13.5px;color:var(--ink2);font-weight:600}
+  .bars{display:flex;flex-direction:column;gap:5px}
+  .bar{height:19px;border-radius:0 4px 4px 0;display:flex;align-items:center;min-width:2px;
+    position:relative;transition:width .2s}
+  .bar span{position:absolute;right:-7px;transform:translateX(100%);font-size:12px;
+    font-weight:600;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bar.in span{right:8px;transform:none;color:#fff}
+  .callout{border-left:3px solid var(--y26);background:#fdf1ea;border-radius:0 10px 10px 0;
+    padding:14px 18px;margin:18px 0 4px;font-size:14px;color:#7a3a1c}
+  .callout.blue{border-color:var(--y25);background:#eef4fc;color:#1b4a80}
+  .callout.crit{border-color:var(--crit);background:#fbeceb;color:#8c2422}
+  .callout b{color:inherit}
+  .caveat{font-size:13px;color:var(--ink2);background:var(--plane);border:1px dashed var(--base);
+    border-radius:10px;padding:14px 18px;margin-top:8px}
+  .caveat b{color:var(--ink)}
+  ul.rec{margin:6px 0 0;padding-left:0;list-style:none}
+  ul.rec li{padding:10px 0 10px 30px;position:relative;font-size:14.5px;border-bottom:1px solid var(--grid)}
+  ul.rec li:last-child{border-bottom:none}
+  ul.rec li:before{content:"→";position:absolute;left:4px;color:var(--y26);font-weight:700}
+  ul.rec b{font-weight:700}
+  .miss{color:var(--crit);font-weight:700}
+  .zero{color:var(--muted)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:34px}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}.grow{grid-template-columns:96px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="tag">MV Certified Hypnotherapist · $200 Deposit Funnel</div>
+  <h1>2025 vs 2026 Launch Performance</h1>
+  <p class="sub">Comparing the first 4 days of each launch — <b>Aug 31–Sep 3, 2025</b> vs <b>Aug 9–12, 2026</b> (2026 = month-to-date, data through Aug 12). Both years are the same $200 deposit product (ID 4926). Attribution read from the <code>otag</code> / Tags fields.</p>
+</header>
+
+<!-- HEADLINE -->
+<section>
+  <h2><span class="n">01</span>The headline</h2>
+  <p class="lead">This year's launch is <b>ahead on raw volume</b> — but the engine driving it has completely changed. Email carried last year's launch; this year it's in-person seminar QR scans and direct traffic, while email has fallen well behind.</p>
+  <div class="tiles">
+    <div class="tile"><div class="lab">Deposits · first 4 days</div><div class="val">335</div><div class="d up">▲ +31 vs 304 (+10%)</div></div>
+    <div class="tile"><div class="lab">Deposit revenue</div><div class="val">$67.0k</div><div class="d up">▲ +$6.2k vs $60.8k</div></div>
+    <div class="tile"><div class="lab">Email deposits</div><div class="val">100</div><div class="d down">▼ −39 vs 139 (−28%)</div></div>
+    <div class="tile"><div class="lab">Seminar QR deposits</div><div class="val">76</div><div class="d up">▲ +31 vs 45 (+69%)</div></div>
+  </div>
+  <div class="callout"><b>The core story:</b> Last year email was the #1 launch channel (46% of deposits). This year it's slipped to #2 behind direct traffic (30%), and the specific high-converting emails — the sales blasts to <b>seminar &amp; webinar attendees</b> that alone drove 123 deposits last year — have <span class="miss">no tagged equivalent in this year's data</span>. The volume gap is being filled by the live seminar (QR) and direct/organic instead.</p></div>
+</section>
+
+<!-- LAUNCH CURVE -->
+<section>
+  <h2><span class="n">02</span>Launch curve — deposits per day</h2>
+  <p class="lead">Day 1 was much bigger this year (203 vs 140), but the curve decays faster. 2025 had a secondary spike on Day 3 (the Sep 2 email push); 2026 slides down steadily.</p>
+  <div class="legend"><span><span class="sw b25"></span>2025 (Aug 31 start)</span><span><span class="sw b26"></span>2026 (Aug 9 start)</span></div>
+  <div class="gchart" id="curve"></div>
+</section>
+
+<!-- CHANNEL MIX -->
+<section>
+  <h2><span class="n">03</span>Channel mix — where deposits came from</h2>
+  <p class="lead">Same 4-day window each year. The shift is structural: <b>email down 16 points of share</b>, <b>seminar QR up 8 points</b>, and direct/untagged now the single largest bucket.</p>
+  <div class="legend"><span><span class="sw b25"></span>2025</span><span><span class="sw b26"></span>2026</span></div>
+  <div class="gchart" id="channel"></div>
+
+  <table style="margin-top:26px">
+    <thead><tr><th>Channel</th><th>2025</th><th>share</th><th>2026</th><th>share</th><th>Δ deposits</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>139</td><td>45.7%</td><td>100</td><td>29.9%</td><td class="down">−39</td></tr>
+      <tr><td>Direct / Untagged</td><td>84</td><td>27.6%</td><td>109</td><td>32.5%</td><td class="up">+25</td></tr>
+      <tr><td>Seminar QR (in-person)</td><td>45</td><td>14.8%</td><td>76</td><td>22.7%</td><td class="up">+31</td></tr>
+      <tr><td>Owned / Site (home, app, nav)</td><td>29</td><td>9.5%</td><td>44</td><td>13.1%</td><td class="up">+15</td></tr>
+      <tr><td>Affiliate</td><td>1</td><td>0.3%</td><td>4</td><td>1.2%</td><td class="up">+3</td></tr>
+      <tr><td>WhatsApp / Other</td><td>6</td><td>2.0%</td><td>2</td><td>0.6%</td><td class="down">−4</td></tr>
+      <tr class="tot"><td>Total</td><td>304</td><td>100%</td><td>335</td><td>100%</td><td class="up">+31</td></tr>
+    </tbody>
+  </table>
+  <div class="caveat"><b>Attribution caveat:</b> tag coverage was 72% in the 2025 window vs 67% in 2026, so "Direct / Untagged" is inflated this year and some of email's apparent drop may be untagged sends. Coverage is close enough that the direction holds, but treat the <b>Direct</b> bucket as "channel unknown," not truly direct.</div>
+</section>
+
+<!-- DAY 1 -->
+<section>
+  <h2><span class="n">04</span>Launch day, side by side</h2>
+  <p class="lead">The clearest illustration of the shift. On launch day 2025, email was the top source (48 deposits). On launch day 2026, email delivered just <b>14</b> — the day was carried by the live seminar QR (69) and direct traffic (93).</p>
+  <div class="tiles" style="grid-template-columns:repeat(2,1fr)">
+    <div class="tile" style="border-color:var(--y25)">
+      <div class="lab" style="color:var(--y25)">2025 · Aug 31 — 140 deposits</div>
+      <div style="font-size:14px;margin-top:8px;line-height:1.9">
+        Email <b>48</b> · Direct <b>37</b> · Seminar QR <b>30</b> · Owned/Site <b>22</b> · Other 3</div>
+    </div>
+    <div class="tile" style="border-color:var(--y26)">
+      <div class="lab" style="color:var(--y26)">2026 · Aug 9 — 203 deposits</div>
+      <div style="font-size:14px;margin-top:8px;line-height:1.9">
+        Direct <b>93</b> · Seminar QR <b>69</b> · Owned/Site <b>24</b> · Email <span class="miss">14</span> · Affiliate 2</div>
+    </div>
+  </div>
+  <div class="callout blue">Bigger top-of-funnel day overall (+63 deposits), but email's launch-day contribution collapsed from 48 → 14. The live seminar is doing the heavy lifting this year.</div>
+</section>
+
+<!-- EMAIL DEEP DIVE -->
+<section>
+  <h2><span class="n">05</span>Email deep-dive — which campaigns drove the bulk</h2>
+  <p class="lead">The single most actionable finding. Last year's email revenue was concentrated in <b>sales blasts to seminar &amp; webinar attendees</b> (<code>salsem</code>, <code>salweb</code>, <code>mvmsub</code>, <code>seminarsub</code>, <code>webinarsub</code>). Those five segments drove <b>123 of 139</b> email deposits — and show <b>zero</b> deposits this year. This year's email comes from generic broadcast lists (<code>sublist</code>, <code>sales</code>, <code>daily</code>).</p>
+  <table>
+    <thead><tr><th>Email segment</th><th>2025</th><th>2026</th><th>Read</th></tr></thead>
+    <tbody>
+      <tr><td><code>salsem</code> · sales→seminar list</td><td>70</td><td class="zero">0</td><td style="text-align:left;color:var(--crit)">Top email last year — gone</td></tr>
+      <tr><td><code>salweb</code> · sales→webinar list</td><td>22</td><td class="zero">0</td><td style="text-align:left;color:var(--crit)">Missing this year</td></tr>
+      <tr><td><code>mvmsub</code> · Membership subs</td><td>22</td><td class="zero">0</td><td style="text-align:left;color:var(--crit)">Missing this year</td></tr>
+      <tr><td><code>seminarsub</code></td><td>6</td><td class="zero">0</td><td style="text-align:left;color:var(--crit)">Missing this year</td></tr>
+      <tr><td><code>webinarsub</code></td><td>3</td><td class="zero">0</td><td style="text-align:left;color:var(--crit)">Missing this year</td></tr>
+      <tr><td><code>sublist</code> · general sub-list</td><td class="zero">0</td><td>35</td><td style="text-align:left;color:var(--ink2)">New this year — top email</td></tr>
+      <tr><td><code>sales</code> · sales broadcast</td><td class="zero">0</td><td>30</td><td style="text-align:left;color:var(--ink2)">Rough analog of salsem/salweb</td></tr>
+      <tr><td><code>daily</code> · daily broadcast</td><td>1</td><td>12</td><td style="text-align:left;color:var(--good)">Up</td></tr>
+      <tr><td><code>retargeting</code></td><td class="zero">0</td><td>11</td><td style="text-align:left;color:var(--ink2)">New this year</td></tr>
+      <tr><td><code>mvm</code> · Membership</td><td>13</td><td>10</td><td style="text-align:left;color:var(--ink2)">Roughly flat</td></tr>
+      <tr><td><code>coach</code></td><td>2</td><td>2</td><td style="text-align:left;color:var(--muted)">Flat</td></tr>
+      <tr class="tot"><td>Total email</td><td>139</td><td>100</td><td style="text-align:left" class="down">−39</td></tr>
+    </tbody>
+  </table>
+  <div class="callout crit"><b>The gap in one line:</b> Last year, <code>salsem_email_0</code> + <code>salweb_email_0</code> — the launch-day sales emails to seminar and webinar attendees — produced <b>92 deposits</b>. This year's flagship <code>sales_email_1</code> produced <b>30</b>. The high-intent attendee segments that converted best last year appear <b>under-activated or untagged</b> this cycle. This is the first thing to check: did those attendee-list sends go out, and are their links carrying the <code>otag</code>?</div>
+</section>
+
+<!-- PAGE -->
+<section>
+  <h2><span class="n">06</span>Sales page split — Early-bird vs Main</h2>
+  <p class="lead">Both years the early-bird page leads, but its dominance has narrowed: from <b>61% → 52%</b> of deposits, with the main <code>/certs/hypnotherapist</code> page picking up nearly half this year.</p>
+  <div class="legend"><span><span class="sw b25"></span>2025</span><span><span class="sw b26"></span>2026</span></div>
+  <div class="gchart" id="page"></div>
+  <table style="margin-top:24px">
+    <thead><tr><th>Page</th><th>2025</th><th>share</th><th>2026</th><th>share</th></tr></thead>
+    <tbody>
+      <tr><td>Early-bird <code>/early-bird</code></td><td>186</td><td>61.2%</td><td>174</td><td>51.9%</td></tr>
+      <tr><td>Main <code>/certs/hypnotherapist</code></td><td>99</td><td>32.6%</td><td>155</td><td>46.3%</td></tr>
+      <tr><td>Other (replay / live / home)</td><td>19</td><td>6.2%</td><td>6</td><td>1.8%</td></tr>
+      <tr class="tot"><td>Total</td><td>304</td><td>100%</td><td>335</td><td>100%</td></tr>
+    </tbody>
+  </table>
+  <div class="caveat">A larger share landing on the <b>main</b> page rather than <b>early-bird</b> can mean early-bird urgency messaging is softer this year, or more traffic is being routed to the main page. Worth confirming which paid/email links point where — the early-bird page historically converts the launch.</div>
+</section>
+
+<!-- HOLISTIC CONTEXT -->
+<section>
+  <h2><span class="n">07</span>Full-campaign context (2025)</h2>
+  <p class="lead">For reference — last year's <b>complete</b> 22-day campaign (Aug 31–Sep 21) so this year's 4-day pace can be seen against the full arc.</p>
+  <div class="tiles">
+    <div class="tile"><div class="lab">2025 total deposits</div><div class="val">612</div><div class="d" style="color:var(--muted)">Aug 31 – Sep 21</div></div>
+    <div class="tile"><div class="lab">2025 deposit revenue</div><div class="val">$122k</div><div class="d" style="color:var(--muted)">gross</div></div>
+    <div class="tile"><div class="lab">First 4 days = of total</div><div class="val">50%</div><div class="d" style="color:var(--muted)">304 of 612</div></div>
+    <div class="tile"><div class="lab">2025 refund rate</div><div class="val">26%</div><div class="d" style="color:var(--muted)">157 deposits refunded</div></div>
+  </div>
+  <div class="caveat" style="margin-top:16px"><b>Two things to keep in mind:</b> (1) Half of last year's entire deposit volume came in the first 4 days, so this window is genuinely decisive — a strong start matters. (2) Roughly <b>1 in 4</b> deposits was later refunded last year. This year shows only 6 refunds so far (1.8%), but that's purely because it's day 4 — expect that number to climb, so treat all deposit counts as <b>gross</b>, not net enrollments.</div>
+</section>
+
+<!-- FULL-CAMPAIGN EMAIL DEEP DIVE -->
+<section>
+  <h2><span class="n">08</span>Full-campaign 2025 — channel &amp; email contribution</h2>
+  <p class="lead">The mature, full-arc picture (all 612 deposits, Aug 31–Sep 21). This is the benchmark this year's launch is running against — and it shows just how much of the whole campaign rode on email to the seminar/webinar attendee lists.</p>
+
+  <h3 style="font-size:14px;color:var(--ink2);margin:6px 0 10px;font-weight:700">Channel — email carried 57% of the entire campaign</h3>
+  <div class="gchart" id="full25ch"></div>
+  <table style="margin-top:22px">
+    <thead><tr><th>Channel</th><th>Deposits</th><th>Share</th><th>Gross $</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>350</td><td>57.2%</td><td>$70,000</td></tr>
+      <tr><td>Direct / Untagged</td><td>124</td><td>20.3%</td><td>$24,800</td></tr>
+      <tr><td>Seminar QR (in-person)</td><td>57</td><td>9.3%</td><td>$11,400</td></tr>
+      <tr><td>Owned / Site (home, app, nav)</td><td>53</td><td>8.7%</td><td>$10,600</td></tr>
+      <tr><td>Other</td><td>25</td><td>4.1%</td><td>$5,000</td></tr>
+      <tr><td>Affiliate</td><td>3</td><td>0.5%</td><td>$600</td></tr>
+      <tr class="tot"><td>Total</td><td>612</td><td>100%</td><td>$122,400</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:14px;color:var(--ink2);margin:28px 0 4px;font-weight:700">Email by list — the attendee funnel was 79% of all email</h3>
+  <p class="lead" style="margin-bottom:14px">Grouped by the list each send went to. Seminar + webinar attendee segments (<code>seminarsub</code>, <code>salsem</code>, <code>salweb</code>, <code>webinarsub</code>, <code>webinarrsub</code>, <code>mvmsub</code>) drove <b>276 of 350 email deposits — 45% of the entire campaign</b>. These are the exact segments with zero tagged deposits this year.</p>
+  <div class="gchart" id="full25em"></div>
+  <table style="margin-top:22px">
+    <thead><tr><th>Email list / segment</th><th>Deposits</th><th>% of email</th><th>Gross $</th></tr></thead>
+    <tbody>
+      <tr><td><code>seminarsub</code> — seminar attendees</td><td>116</td><td>33.1%</td><td>$23,200</td></tr>
+      <tr><td><code>salsem</code> — sales→seminar blast</td><td>74</td><td>21.1%</td><td>$14,800</td></tr>
+      <tr><td><code>salweb</code> — sales→webinar blast</td><td>29</td><td>8.3%</td><td>$5,800</td></tr>
+      <tr><td><code>coach</code> — coaches list</td><td>29</td><td>8.3%</td><td>$5,800</td></tr>
+      <tr><td><code>webinarsub</code> — webinar attendees</td><td>26</td><td>7.4%</td><td>$5,200</td></tr>
+      <tr><td><code>mvmsub</code> — Membership subs</td><td>23</td><td>6.6%</td><td>$4,600</td></tr>
+      <tr><td><code>mvm</code> — Membership</td><td>22</td><td>6.3%</td><td>$4,400</td></tr>
+      <tr><td><code>engaged</code></td><td>13</td><td>3.7%</td><td>$2,600</td></tr>
+      <tr><td><code>webinarrsub</code> (retarget)</td><td>8</td><td>2.3%</td><td>$1,600</td></tr>
+      <tr><td><code>daily</code> + other</td><td>10</td><td>2.8%</td><td>$2,000</td></tr>
+      <tr class="tot"><td>Total email</td><td>350</td><td>100%</td><td>$70,000</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:14px;color:var(--ink2);margin:28px 0 4px;font-weight:700">Top individual campaigns — the specific sends that converted</h3>
+  <p class="lead" style="margin-bottom:8px">One blast (<code>salsem_email_0</code>) did 74 deposits on its own; the <code>seminarsub</code> nurture sequence (emails 3–15 + deadline) quietly stacked 116 across ~12 sends. The big launch blast <b>and</b> the sustained drip are both what's missing so far this year.</p>
+  <table>
+    <thead><tr><th>Campaign</th><th>Deposits</th><th>Gross $</th><th>What it was</th></tr></thead>
+    <tbody>
+      <tr><td><code>salsem_email_0</code></td><td>74</td><td>$14,800</td><td style="text-align:left">Launch-day sales blast → seminar list <b>(biggest single email)</b></td></tr>
+      <tr><td><code>salweb_email_0</code></td><td>29</td><td>$5,800</td><td style="text-align:left">Launch-day sales blast → webinar list</td></tr>
+      <tr><td><code>mvmsub_email_pa</code></td><td>23</td><td>$4,600</td><td style="text-align:left">Price-advance / deadline → Membership subs</td></tr>
+      <tr><td><code>seminarsub_email_3</code></td><td>22</td><td>$4,400</td><td style="text-align:left">Seminar nurture #3</td></tr>
+      <tr><td><code>seminarsub_email_pa_sep3</code></td><td>20</td><td>$4,000</td><td style="text-align:left">Seminar deadline (Sep 3 price rise)</td></tr>
+      <tr><td><code>mvm_email_pa</code></td><td>13</td><td>$2,600</td><td style="text-align:left">Membership price-advance</td></tr>
+      <tr><td><code>seminarsub_email_6</code> / <code>_8</code></td><td>11 ea</td><td>$2,200 ea</td><td style="text-align:left">Seminar nurture sequence</td></tr>
+      <tr><td><code>webinarsub_email_3</code></td><td>10</td><td>$2,000</td><td style="text-align:left">Webinar nurture #3</td></tr>
+    </tbody>
+  </table>
+  <div class="caveat" style="margin-top:14px">49 distinct email campaigns fired across the full 2025 run. The long tail of <code>seminarsub</code> nurture emails (4–7 deposits each) is what made email a durable engine, not just a launch-day spike.</div>
+  <div class="callout crit"><b>Why this matters for right now:</b> 45% of last year's <i>entire</i> campaign came from email to seminar/webinar attendees. That funnel is your single biggest historical lever — and it's the one showing no tagged activity this year. Confirming those sequences are live and tagged is the highest-value action on this list.</div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section>
+  <h2><span class="n">09</span>Where you're missing the mark — and what to check</h2>
+  <ul class="rec">
+    <li><b>Re-activate the seminar &amp; webinar attendee email sequences.</b> These were last year's top converters (123 deposits from <code>salsem/salweb/mvmsub/seminarsub/webinarsub</code>) and are absent this cycle. Confirm with the email team whether those attendee-list sales blasts have gone out — and if they have, that their links carry the <code>otag</code> so the sales are being credited.</li>
+    <li><b>Close the email gap while the launch window is still open.</b> Email is −39 deposits and half of the campaign's deposits historically land in these first days. The flagship sales email is at 30 vs 92 last year — the fastest lever to recover volume.</li>
+    <li><b>Lean into what's working: the live seminar (QR).</b> In-person QR is +69% (45→76) and drove launch day. Make sure QR capture, on-screen CTAs, and the deposit page are optimized for the room while seminars are running.</li>
+    <li><b>Check early-bird traffic routing.</b> The early-bird page's share of deposits dropped 9 points. Verify email/paid links are pointing to <code>/early-bird</code> and that its urgency/deadline messaging is live.</li>
+    <li><b>Fix attribution tagging before the next push.</b> Coverage fell from 72% → 67% and 33% of deposits are "channel unknown." Tightening <code>otag</code> on every email and paid link will make the rest of this launch measurable in real time.</li>
+  </ul>
+</section>
+
+<footer>MCH $200 deposit funnel (product 4926) · 2025 file n=612, 2026 file n=335 · Windows: Aug 31–Sep 3 2025 vs Aug 9–12 2026 · Generated Aug 13, 2026</footer>
+</div>
+
+<script>
+const curve=[["Day 1",140,203],["Day 2",44,58],["Day 3",80,46],["Day 4",40,28]];
+const channel=[["Email",139,100],["Direct/Untagged",84,109],["Seminar QR",45,76],["Owned/Site",29,44],["Affiliate",1,4],["Other",6,2]];
+const page=[["Early-bird",186,174],["Main page",99,155],["Other",19,6]];
+function render(id,rows,max){
+  const el=document.getElementById(id);
+  rows.forEach(([label,a,b])=>{
+    const row=document.createElement("div");row.className="grow";
+    const wa=Math.max(2,a/max*100), wb=Math.max(2,b/max*100);
+    const inA=wa>14?"in":"", inB=wb>14?"in":"";
+    row.innerHTML=`<div class="rl">${label}</div>
+      <div class="bars">
+        <div class="bar ${inA}" style="width:${wa}%;background:var(--y25)"><span>${a}</span></div>
+        <div class="bar ${inB}" style="width:${wb}%;background:var(--y26)"><span>${b}</span></div>
+      </div>`;
+    el.appendChild(row);
+  });
+}
+render("curve",curve,203);
+render("channel",channel,139);
+render("page",page,186);
+
+// full-campaign 2025 single-series charts
+const full25ch=[["Email",350],["Direct/Untagged",124],["Seminar QR",57],["Owned/Site",53],["Other",25],["Affiliate",3]];
+const full25em=[["seminarsub",116],["salsem",74],["salweb",29],["coach",29],["webinarsub",26],["mvmsub",23],["mvm",22],["engaged",13],["webinarrsub",8],["daily+other",10]];
+function renderSingle(id,rows,max){
+  const el=document.getElementById(id);
+  rows.forEach(([label,v])=>{
+    const row=document.createElement("div");row.className="grow";
+    const w=Math.max(2,v/max*100), inC=w>10?"in":"";
+    row.innerHTML=`<div class="rl">${label}</div>
+      <div class="bars"><div class="bar ${inC}" style="width:${w}%;background:var(--y25)"><span>${v}</span></div></div>`;
+    el.appendChild(row);
+  });
+}
+renderSingle("full25ch",full25ch,350);
+renderSingle("full25em",full25em,116);
+</script>
+</body>
+</html>
